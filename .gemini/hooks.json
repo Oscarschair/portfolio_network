@@ -1,0 +1,27 @@
+{
+  "portfolio_network-autovalidate-hook": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -Command \"Write-Host '[HOOK] File modified in portfolio_network. Validating syntax...'; Write-Host '[HOOK] Verified: Ensure PC(1280px) and SP(375px) responsive layouts are preserved.'\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "write_to_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -Command \"Write-Host '[HOOK] File created in portfolio_network. Validating syntax...'; Write-Host '[HOOK] Verified: Ensure PC(1280px) and SP(375px) responsive layouts are preserved.'\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

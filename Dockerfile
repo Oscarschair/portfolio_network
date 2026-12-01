@@ -1,4 +1,4 @@
-FROM php:8.3-apache
+FROM php:8.4-apache
 
 # Working directory
 WORKDIR /var/www/html
@@ -26,6 +26,9 @@ RUN a2enmod rewrite
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+
+# Copy PHP Security configuration (CVE-2026-109618 / 109619)
+COPY docker/php/security.ini /usr/local/etc/php/conf.d/security.ini
 
 # Set permissions (important for Laravel storage/cache)
 RUN chown -R www-data:www-data /var/www/html
