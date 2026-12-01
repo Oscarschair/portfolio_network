@@ -2,8 +2,8 @@
 
 @section('content')
 @inject('dateLib', 'App\Libs\DateLib')
-<link href="{{ asset('css/myprofile.css') }}?v={{ time() }}" rel="stylesheet">
-<script src="{{ asset('js/filechecker.js') }}?v={{ time() }}" defer></script>
+<link href="{{ asset('css/myprofile.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/myprofile.css') }}" rel="stylesheet">
+<script src="{{ asset('js/filechecker.js') }}?v={{ \App\Libs\CommonLib::assetVer('js/filechecker.js') }}" defer></script>
 
 <div class="myprofile-wrapper">
     <div class="OSCSS-section-inner">
@@ -66,7 +66,12 @@
                 <!-- Add New Portfolio Card -->
                 <div class="dashboard-section-card">
                     <h2 class="dashboard-card-title">新規ポートフォリオの追加</h2>
-                    <p class="dashboard-card-desc">あなたの自作WebサイトやWebポートフォリオのURLを入力してください。</p>
+                    <p class="dashboard-card-desc">あなたの自作WebサイトやWebポートフォリオのURLを入力してください。登録時にサイトのタイトル・紹介文・OGP画像を自動取得します。</p>
+                    @if(session('portfolio_add_error'))
+                        <div style="background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px;">
+                            {{ session('portfolio_add_error') }}
+                        </div>
+                    @endif
                     
                     <form action="{{ route('editProfile') }}" id="ProfileModForm_addPortfolio" method="post">
                         @csrf

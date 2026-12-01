@@ -47,6 +47,8 @@ HEALTH_URLS = [
     "https://portfolio-network.oscarchair.jp/sitemap.xml",
     "https://portfolio-network.oscarchair.jp/llms.txt",
     "https://portfolio-network.oscarchair.jp/category/web-designer",
+    "https://portfolio-network.oscarchair.jp/columns",
+    "https://portfolio-network.oscarchair.jp/columns/web-ui-designer-portfolio-structure-guide",
 ]
 
 

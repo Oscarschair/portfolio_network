@@ -27,3 +27,4 @@
 | **ADR-0001** | ロリポップサーバー配置構造およびルーティング制御 | [adr/0001-server-placement-and-routing.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0001-server-placement-and-routing.md) |
 | **ADR-0002** | 未使用の Laravel Mix スキャフォールディング削除と静的アセット管理 | [adr/0002-remove-unused-laravel-mix-scaffolding.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0002-remove-unused-laravel-mix-scaffolding.md) |
 | **ADR-0003** | GA4・GTM全イベント計測基盤・テクニカルSEO刷新および日次自動改善CRONの導入 | [adr/0003-ga4-gtm-seo-daily-pdca-foundation.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0003-ga4-gtm-seo-daily-pdca-foundation.md) |
+| **ADR-0004** | URL自動メタ情報取得による30秒登録導線とポートフォリオ活用コラム（/columns）基盤の導入 | [adr/0004-url-meta-auto-fetch-and-columns-hub.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0004-url-meta-auto-fetch-and-columns-hub.md) |

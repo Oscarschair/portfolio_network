@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Libs\ColumnRepository;
 use App\Libs\CommonLib;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,7 @@ class SitemapController extends Controller
     {
         $staticPages = [
             ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
+            ['loc' => route('columns.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => route('search'), 'priority' => '0.8', 'changefreq' => 'daily'],
             ['loc' => route('guide'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['loc' => route('company'), 'priority' => '0.5', 'changefreq' => 'monthly'],
@@ -26,6 +28,16 @@ class SitemapController extends Controller
                 'loc' => route('categoryPortfolio', ['slug' => $cat['slug']]),
                 'priority' => '0.9',
                 'changefreq' => 'weekly',
+            ];
+        }
+
+        $columnPages = [];
+        foreach (ColumnRepository::all() as $article) {
+            $columnPages[] = [
+                'loc' => route('columns.show', ['slug' => $article['slug']]),
+                'lastmod' => $article['updated_at'] ?? $article['published_at'],
+                'priority' => '0.8',
+                'changefreq' => 'monthly',
             ];
         }
 
@@ -46,7 +58,7 @@ class SitemapController extends Controller
             : '2026-12-01';
 
         return response()
-            ->view('sitemap', compact('staticPages', 'categoryPages', 'portfolios', 'users', 'latestPortfolioDate'))
+            ->view('sitemap', compact('staticPages', 'categoryPages', 'columnPages', 'portfolios', 'users', 'latestPortfolioDate'))
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 
@@ -68,6 +80,13 @@ class SitemapController extends Controller
 
         foreach (CommonLib::PORTFOLIO_CATEGORIES as $cat) {
             $lines[] = '- [' . $cat['name'] . '](' . route('categoryPortfolio', ['slug' => $cat['slug']]) . '): ' . $cat['description'];
+        }
+
+        $lines[] = '';
+        $lines[] = '## ポートフォリオ活用コラム';
+        $lines[] = '- [コラム一覧](' . route('columns.index') . '): ポートフォリオ設計・ケーススタディ・露出強化ノウハウ';
+        foreach (ColumnRepository::all() as $article) {
+            $lines[] = '- [' . $article['title'] . '](' . route('columns.show', ['slug' => $article['slug']]) . '): ' . $article['summary'];
         }
 
         $lines[] = '';

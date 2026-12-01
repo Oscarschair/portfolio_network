@@ -178,6 +178,18 @@
           </div>
         </div>
 
+        <!-- Featured Column Teaser -->
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px; padding: 26px 28px; margin-bottom: 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <span style="display: inline-block; padding: 3px 10px; border-radius: 9999px; background: #EEF2FF; color: #4F46E5; font-size: 12px; font-weight: 700; margin-bottom: 8px;">ポートフォリオ活用コラム</span>
+            <h3 style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px;">
+              <a href="{{ route('columns.show', ['slug' => 'web-ui-designer-portfolio-structure-guide']) }}" style="color: #0F172A; text-decoration: none;">Web・UIデザイナーのポートフォリオに載せるべき5つの構成とケーススタディの書き方</a>
+            </h3>
+            <p style="font-size: 14px; color: #475569; margin: 0; line-height: 1.6;">採用担当者やクライアントに選ばれる構成設計と実績の伝え方を分かりやすく解説しています。</p>
+          </div>
+          <a href="{{ route('columns.index') }}" class="btn-modern-secondary" style="white-space: nowrap;">コラム一覧を見る</a>
+        </div>
+
         <div class="OSCSS-cta-banner">
           <div class="cta-banner-content">
             <h3>あなたの作品と才能を、今すぐ登録しませんか？</h3>

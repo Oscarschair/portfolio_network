@@ -146,6 +146,7 @@
             <div class="container">
                 <nav class="pc-only">
                     <ul>
+                        <li><a class="OSCSS-footer-item" href="{{ route('columns.index') }}">活用コラム</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('guide') }}">ご利用ガイド</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('contact') }}">お問い合わせ</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('company') }}">運営について</a></li>
@@ -155,6 +156,7 @@
                 </nav>
                 <nav class="sp-only">
                     <ul>
+                        <li><a class="OSCSS-footer-item" href="{{ route('columns.index') }}">活用コラム</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('guide') }}">ご利用ガイド</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('contact') }}">お問い合わせ</a></li>
                         <li><a class="OSCSS-footer-item" href="{{ route('company') }}">運営について</a></li>

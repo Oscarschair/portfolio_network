@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Libs\CommonLib;
+use App\Libs\UrlMetaFetcher;
 use Debugbar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,8 +31,13 @@ class PortfolioController extends Controller
             abort(404);
         }
 
+        if ((int) $portfolio->user_id !== (int) $user->id) {
+            abort(403);
+        }
+
         \Debugbar::addMessage($id);
         $ga4_inline_event = null;
+        $meta_refresh_notice = null;
 
         if ($request['updateMethod'] == 'iconupload') {
             if ($portfolio->icon_path != null) {
@@ -55,6 +61,33 @@ class PortfolioController extends Controller
             DB::table('portfolios')
                 ->where('id', $id)
                 ->update(['type' => $request['type']]);
+        } elseif ($request['updateMethod'] == 'refreshMeta') {
+            $meta = UrlMetaFetcher::fetch((string) $portfolio->url);
+            $updates = [];
+            $fetchedParts = [];
+
+            if ($meta['title'] !== null) {
+                $updates['title'] = $meta['title'];
+                $fetchedParts[] = 'タイトル';
+            }
+            if ($meta['description'] !== null) {
+                $updates['description'] = $meta['description'];
+                $fetchedParts[] = '詳細内容';
+            }
+            if ($meta['saved_icon_path'] !== null) {
+                if ($portfolio->icon_path != null) {
+                    @unlink(public_path('portfolioimages/' . $portfolio->icon_path));
+                }
+                $updates['icon_path'] = $meta['saved_icon_path'];
+                $fetchedParts[] = 'OGPサムネイル';
+            }
+
+            if (!empty($updates)) {
+                DB::table('portfolios')->where('id', $id)->update($updates);
+                $meta_refresh_notice = '登録URLから ' . implode('・', $fetchedParts) . ' を取得して反映しました。';
+            } else {
+                $meta_refresh_notice = 'メタ情報の自動取得に失敗したか、取得可能なOGP情報が見つかりませんでした。手動でご入力ください。';
+            }
         } elseif ($request['updateMethod'] == 'switchDisplay') {
             $tmpflag = ($request['displaySwitcher'] == "on") ? "1" : "0";
             DB::table('portfolios')
@@ -115,7 +148,7 @@ class PortfolioController extends Controller
         $portfolioTypes = $this->portfolioTypes;
         $title = 'ポートフォリオ編集・所有者認証';
 
-        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title', 'ga4_inline_event'));
+        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title', 'ga4_inline_event', 'meta_refresh_notice'));
     }
 
     public function clickPortfolio(Request $request, $id)

@@ -25,6 +25,8 @@ Route::post('/contact', 'ContactController@send')->name('contact.send');
 Route::get('/contact/result', 'ContactController@result')->name('contact.result');
 
 Route::get('/category/{slug}', 'SearchController@category')->name('categoryPortfolio');
+Route::get('/columns', 'ColumnController@index')->name('columns.index');
+Route::get('/columns/{slug}', 'ColumnController@show')->name('columns.show');
 Route::get('/search', 'SearchController@search')->name('search');
 Route::post('/search', 'SearchController@search')->name('globalSearch');
 

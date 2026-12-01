@@ -18,6 +18,14 @@
             <priority>{{ $catPage['priority'] }}</priority>
         </url>
     @endforeach
+    @foreach($columnPages ?? [] as $colPage)
+        <url>
+            <loc>{{ $colPage['loc'] }}</loc>
+            <lastmod>{{ $colPage['lastmod'] }}</lastmod>
+            <changefreq>{{ $colPage['changefreq'] }}</changefreq>
+            <priority>{{ $colPage['priority'] }}</priority>
+        </url>
+    @endforeach
     @foreach($portfolios as $portfolio)
         <url>
             <loc>{{ route('viewPortfolio', ['id' => $portfolio->id]) }}</loc>

@@ -2,17 +2,23 @@
 
 @section('content')
 @inject('dateLib', 'App\Libs\DateLib')
-<link href="{{ asset('css/editportfolio.css') }}?v={{ time() }}" rel="stylesheet">
-<script src="{{ asset('js/filechecker.js') }}?v={{ time() }}" defer></script>
+<link href="{{ asset('css/editportfolio.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/editportfolio.css') }}" rel="stylesheet">
+<script src="{{ asset('js/filechecker.js') }}?v={{ \App\Libs\CommonLib::assetVer('js/filechecker.js') }}" defer></script>
 
 <div class="container">
     <div class="justify-content-center">
       @if ($portfolio->user_id == $user->id)
       <div class="edit-portfolio-card animate-box-up">
-        <h2 class="edit-section-title">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        <h2 class="edit-section-title" style="color: #0F172A;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
           ポートフォリオ編集・認証
         </h2>
+
+        @if(session('portfolio_add_notice') || !empty($meta_refresh_notice))
+          <div style="background: #EEF2FF; border: 1px solid #C7D2FE; color: #1E1B4B; padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
+            {{ session('portfolio_add_notice') ?? $meta_refresh_notice }}
+          </div>
+        @endif
 
         <div class="edit-form-grid">
           
@@ -42,9 +48,16 @@
           <div class="edit-field-item">
             <div class="edit-field-label">URL</div>
             <div class="edit-field-content">
-              <a href="{{$portfolio->url}}" target="_blank" rel="noopener noreferrer" style="color: var(--primary, #6366f1); text-decoration: underline; word-break: break-all; font-weight: 500;">
-                {{$portfolio->url}}
-              </a>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <a href="{{$portfolio->url}}" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary, #4f46e5); text-decoration: underline; word-break: break-all; font-weight: 500;">
+                  {{$portfolio->url}}
+                </a>
+                <form action="{{ route('editPortfolio', ['id' => $portfolio->id])}}" id="PortfolioModForm_refreshMeta" method="post" style="margin: 0;">
+                  @csrf
+                  <input type="hidden" name="updateMethod" value="refreshMeta">
+                  <button type="submit" class="btn btn-secondary btn-sm" style="white-space: nowrap;">URLからメタ情報を再取得</button>
+                </form>
+              </div>
             </div>
           </div>
 
@@ -115,7 +128,7 @@
                 @endif
 
                 <div class="auth-info-card">
-                  <p style="margin-bottom: 8px; font-weight: 600; color: var(--text-primary, #f8fafc);">💡 認証手順：</p>
+                  <p style="margin-bottom: 8px; font-weight: 700; color: #0F172A;">💡 認証手順：</p>
                   <ol style="padding-left: 20px; margin: 0; line-height: 1.6;">
                     <li>「認証用ファイルをダウンロード」をクリックして HTML ファイルを取得します。</li>
                     <li>サイトのルートディレクトリまたは指定パスへアップロードします。</li>
@@ -157,7 +170,7 @@
                     <input type="checkbox" id="displaySwitcher" name="displaySwitcher" onchange="document.getElementById('PortfolioModForm_switchDisplay').submit();" {{ $portfolio->display_flag ? 'checked' : '' }}>
                     <span class="slider"></span>
                   </label>
-                  <span style="font-size: 0.95rem; font-weight: 600; color: {{ $portfolio->display_flag ? 'var(--text-primary, #f8fafc)' : 'var(--text-muted, #94a3b8)' }};">
+                  <span style="font-size: 0.95rem; font-weight: 600; color: {{ $portfolio->display_flag ? '#0F172A' : '#64748B' }};">
                     {{ $portfolio->display_flag ? '公開中（全体に表示されています）' : '非公開（マイページのみ）' }}
                   </span>
                 </div>
@@ -171,7 +184,7 @@
       @else
       <div class="edit-portfolio-card" style="text-align: center; padding: 60px 20px;">
         <div style="font-size: 2.5rem; margin-bottom: 16px;">🚫</div>
-        <h3 style="color: var(--text-primary, #f8fafc); margin-bottom: 8px;">権限がありません</h3>
+        <h3 style="color: #0F172A; margin-bottom: 8px;">権限がありません</h3>
         <p style="color: var(--text-muted, #94a3b8);">このポートフォリオを編集する権限がありません。適切なアカウントでログインしてください。</p>
         <div style="margin-top: 24px;">
           <a href="{{ route('logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="btn btn-secondary">別のアカウントでログイン</a>
