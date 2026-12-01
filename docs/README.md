@@ -22,6 +22,8 @@
 | ドキュメント | 概要 | リンク |
 | :--- | :--- | :--- |
 | **デプロイ・サーバー配置仕様書** | ロリポップ本番環境の配置構造、LiteSpeed/mod_rewrite ルーティング、404 回避原則、デプロイフロー | [deployment.md](file:///c:/Users/user/git/portfolio_network/docs/deployment.md) |
-| **全体アーキテクチャ設計書** | システム全体構成、Laravel バックエンド、フロントエンド設計、DB/ストレージ構成 | [architecture.md](file:///c:/Users/user/git/portfolio_network/docs/architecture.md) |
-| **アーキテクチャ決定ログ (ADR)** | 技術選定や配置構成などの意思決定履歴 (4桁連番) | [adr/](file:///c:/Users/user/git/portfolio_network/docs/adr/) |
-| **ドメイン・機能仕様書** | 各種機能仕様（ユーザー認証・ポートフォリオ登録・認証・検索） | [domains/](file:///c:/Users/user/git/portfolio_network/docs/domains/) |
+| **GA4・GTMイベント計測仕様書** | キーイベント5種・一般イベント12種・カスタム定義（20 CD / 18 CM）・Looker Studio設計 | [domains/analytics.md](file:///c:/Users/user/git/portfolio_network/docs/domains/analytics.md) |
+| **日次集客・SEO改善PDCA台帳** | 毎朝03:50自動改善CRONの優先バックログおよび日次実施履歴・KPI記録 | [ops/pdca_history.md](file:///c:/Users/user/git/portfolio_network/docs/ops/pdca_history.md) |
+| **ADR-0001** | ロリポップサーバー配置構造およびルーティング制御 | [adr/0001-server-placement-and-routing.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0001-server-placement-and-routing.md) |
+| **ADR-0002** | 未使用の Laravel Mix スキャフォールディング削除と静的アセット管理 | [adr/0002-remove-unused-laravel-mix-scaffolding.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0002-remove-unused-laravel-mix-scaffolding.md) |
+| **ADR-0003** | GA4・GTM全イベント計測基盤・テクニカルSEO刷新および日次自動改善CRONの導入 | [adr/0003-ga4-gtm-seo-daily-pdca-foundation.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0003-ga4-gtm-seo-daily-pdca-foundation.md) |

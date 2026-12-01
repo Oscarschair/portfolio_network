@@ -1,0 +1,340 @@
+{
+  "property": "properties/296400712",
+  "measurement_id": "G-DEMR1QEM1M",
+  "key_events": [
+    {
+      "name": "properties/296400712/keyEvents/3095649759",
+      "eventName": "purchase",
+      "createTime": "2021-12-10T16:51:24.019312Z",
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "name": "properties/296400712/keyEvents/16454258792",
+      "eventName": "cv_portfolio_outbound_click",
+      "createTime": "2026-12-01T10:48:28.189963Z",
+      "deletable": true,
+      "custom": true,
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "name": "properties/296400712/keyEvents/16454299714",
+      "eventName": "cv_contact_complete",
+      "createTime": "2026-12-01T10:48:30.525472Z",
+      "deletable": true,
+      "custom": true,
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "name": "properties/296400712/keyEvents/16454311324",
+      "eventName": "cv_portfolio_add",
+      "createTime": "2026-12-01T10:48:23.859518Z",
+      "deletable": true,
+      "custom": true,
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "name": "properties/296400712/keyEvents/16454341740",
+      "eventName": "cv_signup_complete",
+      "createTime": "2026-12-01T10:48:21.663079Z",
+      "deletable": true,
+      "custom": true,
+      "countingMethod": "ONCE_PER_EVENT"
+    },
+    {
+      "name": "properties/296400712/keyEvents/16454362645",
+      "eventName": "cv_portfolio_verify_success",
+      "createTime": "2026-12-01T10:48:26.050925Z",
+      "deletable": true,
+      "custom": true,
+      "countingMethod": "ONCE_PER_EVENT"
+    }
+  ],
+  "custom_dimensions": [
+    {
+      "name": "properties/296400712/customDimensions/16454147094",
+      "parameterName": "guide_topic_title",
+      "displayName": "ガイド展開項目名",
+      "description": "ご利用ガイドで展開されたアコーディオン見出し名",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454154311",
+      "parameterName": "creator_id",
+      "displayName": "クリエイターID",
+      "description": "対象クリエイターのユーザーID",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454256779",
+      "parameterName": "user_login_state",
+      "displayName": "ユーザーログイン状態",
+      "description": "訪問ユーザーのログイン状態 (logged_in / guest)",
+      "scope": "USER"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454256954",
+      "parameterName": "search_keyword",
+      "displayName": "サイト内検索キーワード",
+      "description": "サイト内検索で入力された検索ワード",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454263374",
+      "parameterName": "article_slug",
+      "displayName": "コラム記事スラッグ",
+      "description": "関連コラム・ブログ記事のURLスラッグ",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454284485",
+      "parameterName": "portfolio_domain",
+      "displayName": "登録サイトドメイン",
+      "description": "新規追加されたポートフォリオサイトのホスト名",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454291904",
+      "parameterName": "auth_action_type",
+      "displayName": "認証アクション種別",
+      "description": "認証画面の種別 (login / register)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454291905",
+      "parameterName": "share_platform",
+      "displayName": "SNSシェア媒体",
+      "description": "シェアボタンのSNS種別 (x_twitter / facebook)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454304404",
+      "parameterName": "cta_location",
+      "displayName": "発生ページパス",
+      "description": "イベントが発生したページのURLパス",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454308964",
+      "parameterName": "portfolio_title",
+      "displayName": "ポートフォリオタイトル",
+      "description": "対象の登録ポートフォリオ名",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454309031",
+      "parameterName": "verify_step",
+      "displayName": "所有者認証ステップ",
+      "description": "所有者認証の操作・結果種別 (download_file / verify_failed)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454326724",
+      "parameterName": "portfolio_id",
+      "displayName": "ポートフォリオID",
+      "description": "対象の登録ポートフォリオID",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454330378",
+      "parameterName": "nav_item_text",
+      "displayName": "ナビゲーション項目名",
+      "description": "クリックされたヘッダー・フッターの項目名",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454331526",
+      "parameterName": "portfolio_type_name",
+      "displayName": "職種カテゴリー名",
+      "description": "クリエイターの職種カテゴリー名 (UIデザイナー・Webデザイナー等)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454331528",
+      "parameterName": "card_list_section",
+      "displayName": "カード掲載枠",
+      "description": "ポートフォリオカードの掲載エリア (top_latest / search_results / creator_profile)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454334692",
+      "parameterName": "auth_method",
+      "displayName": "認証方式",
+      "description": "会員登録・ログインに使用された認証方式 (google / email)",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454334696",
+      "parameterName": "article_category",
+      "displayName": "コラム記事カテゴリー",
+      "description": "関連コラム・ブログ記事のカテゴリー名",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454344507",
+      "parameterName": "cta_destination_url",
+      "displayName": "CTA遷移先URL",
+      "description": "クリックされた主要CTAボタンのリンク先URL",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454348212",
+      "parameterName": "cta_button_text",
+      "displayName": "CTAボタン文言",
+      "description": "クリックされた主要CTAボタンのテキスト",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customDimensions/16454362649",
+      "parameterName": "outbound_url",
+      "displayName": "外部遷移先URL",
+      "description": "外部ポートフォリオサイトまたは外部リンクURL",
+      "scope": "EVENT"
+    }
+  ],
+  "custom_metrics": [
+    {
+      "name": "properties/296400712/customMetrics/16454209938",
+      "parameterName": "cv_signup_count",
+      "displayName": "会員登録完了数",
+      "description": "クリエイター会員登録完了イベント数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454225190",
+      "parameterName": "creator_profile_click_count",
+      "displayName": "クリエイター詳細回遊数",
+      "description": "作品詳細からクリエイタープロフィールへの遷移数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454233474",
+      "parameterName": "social_share_click_count",
+      "displayName": "SNSシェアクリック数",
+      "description": "SNSシェアボタンのクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454236696",
+      "parameterName": "cv_portfolio_verify_count",
+      "displayName": "所有者認証公開数",
+      "description": "所有者認証完了・一般公開化数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454291468",
+      "parameterName": "cv_portfolio_add_count",
+      "displayName": "ポートフォリオ追加数",
+      "description": "マイページからの新規ポートフォリオURL追加数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454295282",
+      "parameterName": "site_search_count",
+      "displayName": "サイト内検索回数",
+      "description": "サイト内検索の実行回数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454299719",
+      "parameterName": "header_nav_click_count",
+      "displayName": "ヘッダーナビクリック数",
+      "description": "ヘッダー内リンク・検索・メニューのクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454303983",
+      "parameterName": "verify_attempt_count",
+      "displayName": "所有者認証操作数",
+      "description": "認証ファイルDLまたは認証失敗の回数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454304406",
+      "parameterName": "auth_attempt_count",
+      "displayName": "認証手段クリック数",
+      "description": "Google認証またはメール認証の試行回数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454304410",
+      "parameterName": "footer_nav_click_count",
+      "displayName": "フッターナビクリック数",
+      "description": "フッター内リンクのクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454304763",
+      "parameterName": "cta_click_count",
+      "displayName": "主要CTAクリック数",
+      "description": "ヒーロー・バナー・空状態CTAのクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454311329",
+      "parameterName": "search_results_count",
+      "displayName": "サイト内検索ヒット件数",
+      "description": "検索実行時にヒットしたポートフォリオ件数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454313013",
+      "parameterName": "guide_open_count",
+      "displayName": "ガイド項目展開数",
+      "description": "ご利用ガイドのアコーディオン展開数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454326644",
+      "parameterName": "cv_contact_count",
+      "displayName": "お問い合わせ完了数",
+      "description": "お問い合わせフォーム送信完了数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454326645",
+      "parameterName": "category_filter_click_count",
+      "displayName": "職種カテゴリー選択数",
+      "description": "職種カテゴリーピルのクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454335849",
+      "parameterName": "portfolio_card_click_count",
+      "displayName": "作品カードクリック数",
+      "description": "一覧内のポートフォリオカードクリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454344509",
+      "parameterName": "cv_outbound_click_count",
+      "displayName": "外部サイト送客クリック数",
+      "description": "ポートフォリオ詳細からの外部サイト訪問クリック数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    },
+    {
+      "name": "properties/296400712/customMetrics/16454362651",
+      "parameterName": "article_complete_count",
+      "displayName": "コラム記事読了数",
+      "description": "関連コラム記事の末尾到達読了数",
+      "measurementUnit": "STANDARD",
+      "scope": "EVENT"
+    }
+  ]
+}

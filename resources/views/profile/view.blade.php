@@ -2,20 +2,20 @@
 
 @section('content')
 @inject('dateLib', 'App\Libs\DateLib')
-<link href="{{ asset('css/myprofile.css') }}?v={{ time() }}" rel="stylesheet">
-<link href="{{ asset('css/welcome.css') }}?v={{ time() }}" rel="stylesheet">
+<link href="{{ asset('css/myprofile.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/myprofile.css') }}" rel="stylesheet">
+<link href="{{ asset('css/welcome.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/welcome.css') }}" rel="stylesheet">
 
 <div class="container">
     <div class="justify-content-center">
-      
+
       <!-- Creator Profile Card -->
       <div class="myprofile-card animate-box-up">
         <div class="profile-header-flex">
           <div class="profile-avatar-wrap">
             @if ($user->icon_path == null)
-              <img src="{{ asset('img/defaultProfileIcon.png') }}" alt="{{$user->name}}"/>
+              <img src="{{ asset('img/defaultProfileIcon.png') }}" alt="{{ $user->name }}"/>
             @else
-              <img src="{{ asset('userimages/'.$user->icon_path) }}" alt="{{$user->name}}"/>
+              <img src="{{ asset('userimages/'.$user->icon_path) }}" alt="{{ $user->name }}"/>
             @endif
           </div>
           <div class="profile-info-content">
@@ -45,17 +45,26 @@
         @if ($publicPortfolios->count() > 0)
           <div class="recent-portfolios-grid" style="margin-top: 16px;">
             @foreach ($publicPortfolios as $portfolio)
-              <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}" class="portfolio-card">
+              @php
+                $cardTypeName = \App\Libs\CommonLib::getTypeName($portfolio->type, 'Webサイト');
+                $cardTitle = $portfolio->title ?: '名称未設定';
+              @endphp
+              <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}"
+                 class="portfolio-card"
+                 data-card-section="creator_profile"
+                 data-portfolio-id="{{ $portfolio->id }}"
+                 data-portfolio-title="{{ $cardTitle }}"
+                 data-portfolio-type="{{ $cardTypeName }}">
                 <div class="portfolio-card-thumb">
                   @if ($portfolio->icon_path == null)
-                    <img src="{{ asset('img/defaultPortfolioIcon.png') }}" alt="{{$portfolio->title}}" loading="lazy"/>
+                    <img src="{{ asset('img/defaultPortfolioIcon.png') }}" alt="{{ $cardTitle }}" loading="lazy"/>
                   @else
-                    <img src="{{ asset('portfolioimages/'.$portfolio->icon_path) }}" alt="{{$portfolio->title}}" loading="lazy"/>
+                    <img src="{{ asset('portfolioimages/'.$portfolio->icon_path) }}" alt="{{ $cardTitle }}" loading="lazy"/>
                   @endif
-                  <span class="portfolio-card-badge">{{ $portfolioTypes[$portfolio->type] ?? 'Webサイト' }}</span>
+                  <span class="portfolio-card-badge">{{ $cardTypeName }}</span>
                 </div>
                 <div class="portfolio-card-body">
-                  <h3 class="portfolio-card-title">{{ $portfolio->title }}</h3>
+                  <h3 class="portfolio-card-title">{{ $cardTitle }}</h3>
                   <p class="portfolio-card-desc">{{ $portfolio->description }}</p>
                   <div class="portfolio-card-footer">
                     <span class="portfolio-card-user">{{ $user->name }}</span>

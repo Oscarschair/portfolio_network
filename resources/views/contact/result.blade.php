@@ -2,17 +2,19 @@
 
 @section('content')
 @inject('dateLib', 'App\Libs\DateLib')
-<link href="{{ asset('css/contact.css') }}" rel="stylesheet">
-<script src="{{ asset('js/contact.js') }}?v={{ time() }}" defer></script>
+<link href="{{ asset('css/contact.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/contact.css') }}" rel="stylesheet">
 <div class="container">
 <div class="justify-content-center">
   <div class="OSCSS-content-box">
     <div class="OSCSS-content-box-inner">
-      <h2 class="animate-box-up">お問い合わせ</h2>
+      <h1 class="animate-box-up" style="font-size: 1.5rem; font-weight: 700;">お問い合わせ送信完了</h1>
       <hr>
-      <h3>ありがとうございます。</h3>
+      <h2 style="font-size: 1.15rem; margin-bottom: 8px;">ありがとうございます。</h2>
       <p>お問い合わせ内容が送信されました。</p>
-    </div>  
+      <div style="margin-top: 20px;">
+        <a href="{{ route('welcome') }}" class="btn btn-primary">トップページへ戻る</a>
+      </div>
+    </div>
   </div>
 </div>
 </div>

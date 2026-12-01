@@ -1,0 +1,146 @@
+[
+  {
+    "name": "properties/296400712/customMetrics/16454209938",
+    "parameterName": "cv_signup_count",
+    "displayName": "会員登録完了数",
+    "description": "クリエイター会員登録完了イベント数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454225190",
+    "parameterName": "creator_profile_click_count",
+    "displayName": "クリエイター詳細回遊数",
+    "description": "作品詳細からクリエイタープロフィールへの遷移数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454233474",
+    "parameterName": "social_share_click_count",
+    "displayName": "SNSシェアクリック数",
+    "description": "SNSシェアボタンのクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454236696",
+    "parameterName": "cv_portfolio_verify_count",
+    "displayName": "所有者認証公開数",
+    "description": "所有者認証完了・一般公開化数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454291468",
+    "parameterName": "cv_portfolio_add_count",
+    "displayName": "ポートフォリオ追加数",
+    "description": "マイページからの新規ポートフォリオURL追加数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454295282",
+    "parameterName": "site_search_count",
+    "displayName": "サイト内検索回数",
+    "description": "サイト内検索の実行回数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454299719",
+    "parameterName": "header_nav_click_count",
+    "displayName": "ヘッダーナビクリック数",
+    "description": "ヘッダー内リンク・検索・メニューのクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454303983",
+    "parameterName": "verify_attempt_count",
+    "displayName": "所有者認証操作数",
+    "description": "認証ファイルDLまたは認証失敗の回数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454304406",
+    "parameterName": "auth_attempt_count",
+    "displayName": "認証手段クリック数",
+    "description": "Google認証またはメール認証の試行回数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454304410",
+    "parameterName": "footer_nav_click_count",
+    "displayName": "フッターナビクリック数",
+    "description": "フッター内リンクのクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454304763",
+    "parameterName": "cta_click_count",
+    "displayName": "主要CTAクリック数",
+    "description": "ヒーロー・バナー・空状態CTAのクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454311329",
+    "parameterName": "search_results_count",
+    "displayName": "サイト内検索ヒット件数",
+    "description": "検索実行時にヒットしたポートフォリオ件数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454313013",
+    "parameterName": "guide_open_count",
+    "displayName": "ガイド項目展開数",
+    "description": "ご利用ガイドのアコーディオン展開数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454326644",
+    "parameterName": "cv_contact_count",
+    "displayName": "お問い合わせ完了数",
+    "description": "お問い合わせフォーム送信完了数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454326645",
+    "parameterName": "category_filter_click_count",
+    "displayName": "職種カテゴリー選択数",
+    "description": "職種カテゴリーピルのクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454335849",
+    "parameterName": "portfolio_card_click_count",
+    "displayName": "作品カードクリック数",
+    "description": "一覧内のポートフォリオカードクリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454344509",
+    "parameterName": "cv_outbound_click_count",
+    "displayName": "外部サイト送客クリック数",
+    "description": "ポートフォリオ詳細からの外部サイト訪問クリック数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customMetrics/16454362651",
+    "parameterName": "article_complete_count",
+    "displayName": "コラム記事読了数",
+    "description": "関連コラム記事の末尾到達読了数",
+    "measurementUnit": "STANDARD",
+    "scope": "EVENT"
+  }
+]

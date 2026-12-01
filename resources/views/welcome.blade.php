@@ -2,8 +2,8 @@
 
 @section('content')
 @inject('dateLib', 'App\Libs\DateLib')
-<link href="{{ asset('css/welcome.css') }}?v={{ time() }}" rel="stylesheet">
-<script src="{{ asset('js/welcome.js') }}?v={{ time() }}" defer></script>
+<link href="{{ asset('css/welcome.css') }}?v={{ \App\Libs\CommonLib::assetVer('css/welcome.css') }}" rel="stylesheet">
+<script src="{{ asset('js/welcome.js') }}?v={{ \App\Libs\CommonLib::assetVer('js/welcome.js') }}" defer></script>
 
 <div class="OSCSS-main-container">
   <!-- Hero Section -->
@@ -13,36 +13,35 @@
       <div class="glow-orb orb-1"></div>
       <div class="glow-orb orb-2"></div>
     </div>
-    
+
     <div class="OSCSS-section-hero-content animate-box-up">
       <div class="hero-badge-pill">
         <span class="badge-dot"></span>
         <span>クリエイターのためのポートフォリオ共有基盤</span>
       </div>
-      
+
       <h1 class="OSCSS-hero-title">
         あなたの才能を、埋もれさせない。<br>
         <span class="text-gradient">ポートフォリオ</span>で世界と繋がろう。
       </h1>
-      
+
       <p class="OSCSS-hero-subtitle">
         SNSのタイムラインで流されてしまうには、あなたの作品は惜しすぎる。<br>
         独自ドメインや自作HPを登録し、プロとしての信頼と実績を届けましょう。
       </p>
 
       <div class="hero-cta-group">
-        <a class="btn-modern-primary btn-hero-cta" href="{{ route('register') }}">
+        <a class="btn-modern-primary btn-hero-cta" href="{{ route('register') }}" data-track-cta="hero_register">
           今すぐポートフォリオを登録（無料）
         </a>
-        <a class="btn-modern-secondary btn-hero-sub" href="#categories">
+        <a class="btn-modern-secondary btn-hero-sub" href="#categories" data-track-cta="hero_discover">
           クリエイターを探す
         </a>
       </div>
 
       <!-- Quick Search Bar inside Hero -->
       <div class="hero-search-box">
-        <form action="{{ route('globalSearch') }}" method="post">
-          @csrf
+        <form action="{{ route('search') }}" method="get">
           <div class="hero-search-inner">
             <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
@@ -56,21 +55,19 @@
     </div>
   </section>
 
-  <!-- Category Pills Section -->
+  <!-- Category Pills Section (Crawlable Clean GET Links) -->
   <section id="categories" class="OSCSS-section-categories">
     <div class="OSCSS-section-inner">
       <div class="category-pills-wrapper">
         <span class="category-label">職種から探す:</span>
         <div class="category-pills">
-          @if(isset($portfolioTypes))
-            @foreach($portfolioTypes as $index => $type)
-              <form action="{{ route('globalSearch') }}" method="post" style="display:inline;">
-                @csrf
-                <input type="hidden" name="type" value="{{ $index }}">
-                <button type="submit" class="category-pill-btn">{{ $type }}</button>
-              </form>
-            @endforeach
-          @endif
+          @foreach(\App\Libs\CommonLib::PORTFOLIO_CATEGORIES as $index => $cat)
+            <a href="{{ route('categoryPortfolio', ['slug' => $cat['slug']]) }}"
+               class="category-pill-btn"
+               data-portfolio-type="{{ $cat['name'] }}">
+              {{ $cat['name'] }}
+            </a>
+          @endforeach
         </div>
       </div>
     </div>
@@ -92,18 +89,27 @@
         @if(count($portfolios) > 0)
           <div class="OSCSS-section-latest-list">
             @foreach($portfolios as $portfolio)
-            <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}" class="OSCSS-portfolio-card-link">
+            @php
+              $cardTypeName = \App\Libs\CommonLib::getTypeName($portfolio->type, 'クリエイター');
+              $cardTitle = $portfolio->title ?: '名称未設定';
+            @endphp
+            <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}"
+               class="OSCSS-portfolio-card-link"
+               data-card-section="top_latest"
+               data-portfolio-id="{{ $portfolio->id }}"
+               data-portfolio-title="{{ $cardTitle }}"
+               data-portfolio-type="{{ $cardTypeName }}">
               <div class="OSCSS-section-latest-col">
                 <div class="OSCSS-section-latest-col-pic">
                   @if ($portfolio->icon_path == null)
-                    <img class="OSCSS-section-latest-col-pic-img" src="{{ asset('img/defaultPortfolioIcon.png') }}" alt="{{ $portfolio->title ?? 'Portfolio' }}"/>
+                    <img class="OSCSS-section-latest-col-pic-img" src="{{ asset('img/defaultPortfolioIcon.png') }}" alt="{{ $cardTitle }}（{{ $cardTypeName }}）" loading="lazy"/>
                   @else
-                    <img class="OSCSS-section-latest-col-pic-img" src="{{ asset('portfolioimages/'.$portfolio->icon_path) }}" alt="{{ $portfolio->title ?? 'Portfolio' }}"/>
+                    <img class="OSCSS-section-latest-col-pic-img" src="{{ asset('portfolioimages/'.$portfolio->icon_path) }}" alt="{{ $cardTitle }}（{{ $cardTypeName }}）" loading="lazy"/>
                   @endif
                 </div>
                 <div class="portfolio-card-info">
-                  <span class="portfolio-type-badge">{{ $portfolio->type ?? 'クリエイター' }}</span>
-                  <h3 class="portfolio-card-title">{{ $portfolio->title ?? '名称未設定' }}</h3>
+                  <span class="portfolio-type-badge">{{ $cardTypeName }}</span>
+                  <h3 class="portfolio-card-title">{{ $cardTitle }}</h3>
                   @if($portfolio->description)
                     <p class="portfolio-card-desc">{{ Str::limit($portfolio->description, 60) }}</p>
                   @endif
@@ -114,12 +120,12 @@
           </div>
         @else
           <div class="empty-state-card">
-            <p>現在新着ポートフォリオを準備中です。最初のクリエイターになりましょう！</p>
-            <a href="{{ route('register') }}" class="btn-modern-primary" style="margin-top: 16px;">ポートフォリオを登録する</a>
+            <p>現在新着ポートフォリオを募集中です。最初のクリエイターとしてあなたのサイトを掲載しましょう！</p>
+            <a href="{{ route('register') }}" class="btn-modern-primary" data-track-cta="empty_state_register" style="margin-top: 16px;">ポートフォリオを登録する</a>
           </div>
         @endif
       </div>
-    </div>  
+    </div>
   </section>
 
   <!-- 3 Pillars Section -->
@@ -171,13 +177,13 @@
             </div>
           </div>
         </div>
-        
+
         <div class="OSCSS-cta-banner">
           <div class="cta-banner-content">
             <h3>あなたの作品と才能を、今すぐ登録しませんか？</h3>
             <p>わずか1分で登録完了。所有者認証を通じて、本物の信頼をクリエイティブに。</p>
           </div>
-          <a class="btn-modern-primary btn-cta-banner" href="{{ route('register') }}">無料アカウントを作成する</a>
+          <a class="btn-modern-primary btn-cta-banner" href="{{ route('register') }}" data-track-cta="bottom_banner_register">無料アカウントを作成する</a>
         </div>
       </div>
     </div>

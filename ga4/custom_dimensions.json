@@ -1,0 +1,142 @@
+[
+  {
+    "name": "properties/296400712/customDimensions/16454147094",
+    "parameterName": "guide_topic_title",
+    "displayName": "ガイド展開項目名",
+    "description": "ご利用ガイドで展開されたアコーディオン見出し名",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454154311",
+    "parameterName": "creator_id",
+    "displayName": "クリエイターID",
+    "description": "対象クリエイターのユーザーID",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454256779",
+    "parameterName": "user_login_state",
+    "displayName": "ユーザーログイン状態",
+    "description": "訪問ユーザーのログイン状態 (logged_in / guest)",
+    "scope": "USER"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454256954",
+    "parameterName": "search_keyword",
+    "displayName": "サイト内検索キーワード",
+    "description": "サイト内検索で入力された検索ワード",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454263374",
+    "parameterName": "article_slug",
+    "displayName": "コラム記事スラッグ",
+    "description": "関連コラム・ブログ記事のURLスラッグ",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454284485",
+    "parameterName": "portfolio_domain",
+    "displayName": "登録サイトドメイン",
+    "description": "新規追加されたポートフォリオサイトのホスト名",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454291904",
+    "parameterName": "auth_action_type",
+    "displayName": "認証アクション種別",
+    "description": "認証画面の種別 (login / register)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454291905",
+    "parameterName": "share_platform",
+    "displayName": "SNSシェア媒体",
+    "description": "シェアボタンのSNS種別 (x_twitter / facebook)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454304404",
+    "parameterName": "cta_location",
+    "displayName": "発生ページパス",
+    "description": "イベントが発生したページのURLパス",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454308964",
+    "parameterName": "portfolio_title",
+    "displayName": "ポートフォリオタイトル",
+    "description": "対象の登録ポートフォリオ名",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454309031",
+    "parameterName": "verify_step",
+    "displayName": "所有者認証ステップ",
+    "description": "所有者認証の操作・結果種別 (download_file / verify_failed)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454326724",
+    "parameterName": "portfolio_id",
+    "displayName": "ポートフォリオID",
+    "description": "対象の登録ポートフォリオID",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454330378",
+    "parameterName": "nav_item_text",
+    "displayName": "ナビゲーション項目名",
+    "description": "クリックされたヘッダー・フッターの項目名",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454331526",
+    "parameterName": "portfolio_type_name",
+    "displayName": "職種カテゴリー名",
+    "description": "クリエイターの職種カテゴリー名 (UIデザイナー・Webデザイナー等)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454331528",
+    "parameterName": "card_list_section",
+    "displayName": "カード掲載枠",
+    "description": "ポートフォリオカードの掲載エリア (top_latest / search_results / creator_profile)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454334692",
+    "parameterName": "auth_method",
+    "displayName": "認証方式",
+    "description": "会員登録・ログインに使用された認証方式 (google / email)",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454334696",
+    "parameterName": "article_category",
+    "displayName": "コラム記事カテゴリー",
+    "description": "関連コラム・ブログ記事のカテゴリー名",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454344507",
+    "parameterName": "cta_destination_url",
+    "displayName": "CTA遷移先URL",
+    "description": "クリックされた主要CTAボタンのリンク先URL",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454348212",
+    "parameterName": "cta_button_text",
+    "displayName": "CTAボタン文言",
+    "description": "クリックされた主要CTAボタンのテキスト",
+    "scope": "EVENT"
+  },
+  {
+    "name": "properties/296400712/customDimensions/16454362649",
+    "parameterName": "outbound_url",
+    "displayName": "外部遷移先URL",
+    "description": "外部ポートフォリオサイトまたは外部リンクURL",
+    "scope": "EVENT"
+  }
+]

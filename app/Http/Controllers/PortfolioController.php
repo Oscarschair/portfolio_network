@@ -2,26 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Libs\CommonLib;
+use Debugbar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Debugbar;
 use Illuminate\Support\Str;
-use Illuminate\Support\Collection;
 
 class PortfolioController extends Controller
 {
     protected $portfolioTypes;
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-
     public function __construct()
     {
-        $this->portfolioTypes = new Collection(['UIデザイナー', 'Webデザイナー', 'CGクリエーター', 'イラストレーター', 'エンジニア', 'Webディレクター', 'コピーライター']);
+        $this->portfolioTypes = CommonLib::getPortfolioTypes();
     }
 
     public function editPortfolio(Request $request, $id)
@@ -32,7 +26,12 @@ class PortfolioController extends Controller
             ->where('id', $id)
             ->first();
 
+        if (!$portfolio) {
+            abort(404);
+        }
+
         \Debugbar::addMessage($id);
+        $ga4_inline_event = null;
 
         if ($request['updateMethod'] == 'iconupload') {
             if ($portfolio->icon_path != null) {
@@ -57,11 +56,7 @@ class PortfolioController extends Controller
                 ->where('id', $id)
                 ->update(['type' => $request['type']]);
         } elseif ($request['updateMethod'] == 'switchDisplay') {
-            if ($request['displaySwitcher'] == "on") {
-                $tmpflag = "1";
-            } else {
-                $tmpflag = "0";
-            }
+            $tmpflag = ($request['displaySwitcher'] == "on") ? "1" : "0";
             DB::table('portfolios')
                 ->where('id', $id)
                 ->update(['display_flag' => $tmpflag]);
@@ -76,33 +71,36 @@ class PortfolioController extends Controller
             }, $tmpFilename);
         } elseif ($request['updateMethod'] == 'authenticateNow') {
             $first_token = $portfolio->first_token;
+            $url = (substr($portfolio->url, -1) == "/")
+                ? $portfolio->url . $first_token . ".html"
+                : $portfolio->url . "/" . $first_token . ".html";
 
-            // URLの生成
-            if (substr($portfolio->url, -1) == "/") {
-                $url = $portfolio->url . $first_token . ".html";
-            } else {
-                $url = $portfolio->url . "/" . $first_token . ".html";
-            }
-
-            // HTTPリクエストのコンテキストを作成
-            $context = stream_context_create(array(
-                'http' => array('ignore_errors' => true)
-            ));
-
-            // URLの内容を取得
-            $headers = get_headers($url, 1);
-            $status_code = substr($headers[0], 9, 3); // ステータスコードを取得
+            $headers = @get_headers($url, 1);
+            $status_code = ($headers && isset($headers[0])) ? substr($headers[0], 9, 3) : "000";
 
             if ($status_code == "200") {
-                // 認証成功
                 DB::table('portfolios')
                     ->where('id', $id)
-                    ->update(['verified_at' => DB::raw('NOW()')]);
+                    ->update([
+                        'verified_at' => DB::raw('NOW()'),
+                        'display_flag' => '1',
+                    ]);
+                $ga4_inline_event = [
+                    'event' => 'cv_portfolio_verify_success',
+                    'portfolio_id' => (string) $id,
+                    'portfolio_type_name' => CommonLib::getTypeName($portfolio->type),
+                    'cv_portfolio_verify_count' => 1,
+                ];
             } else {
-                // 認証失敗
                 DB::table('portfolios')
                     ->where('id', $id)
                     ->update(['failed_message' => "認証ファイルが見つかりません", 'failed_at' => DB::raw('NOW()')]);
+                $ga4_inline_event = [
+                    'event' => 'portfolio_verify_attempt',
+                    'verify_step' => 'verify_failed',
+                    'portfolio_id' => (string) $id,
+                    'verify_attempt_count' => 1,
+                ];
             }
         }
 
@@ -115,58 +113,101 @@ class PortfolioController extends Controller
             ->first();
 
         $portfolioTypes = $this->portfolioTypes;
-        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes'));
+        $title = 'ポートフォリオ編集・所有者認証';
+
+        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title', 'ga4_inline_event'));
     }
+
     public function clickPortfolio(Request $request, $id)
     {
-        \Debugbar::addMessage($request['urlClicked']);
-
         $urlClicked = $request['urlClicked'];
 
-        DB::table('portfolios')
-            ->where('id', $id)
-            ->increment('view');
+        DB::table('portfolios')->where('id', $id)->increment('view');
+        DB::table('portfolios')->where('id', $id)->increment('click');
 
-        DB::table('portfolios')
-            ->where('id', $id)
-            ->increment('click');
-
-        $portfolio = DB::table('portfolios')
-            ->where('id', $id)
-            ->first();
-
-        $user =  DB::table('users')
-            ->where('id', $portfolio->user_id)
-            ->first();
-
-        $portfolioTypes = $this->portfolioTypes;
-        $title = $portfolio->title;
-
-        return view('portfolio.view', compact('title', 'user', 'portfolio', 'portfolioTypes', 'urlClicked'));
+        return $this->renderPortfolioDetail($id, $urlClicked);
     }
+
     public function viewPortfolio($id)
     {
-        $urlClicked = null;
+        DB::table('portfolios')->where('id', $id)->increment('view');
 
-        DB::table('portfolios')
-            ->where('id', $id)
-            ->increment('view');
+        return $this->renderPortfolioDetail($id, null);
+    }
 
+    protected function renderPortfolioDetail($id, $urlClicked = null)
+    {
         $portfolio = DB::table('portfolios')
             ->where('id', $id)
             ->first();
-        \Debugbar::addMessage($portfolio);
 
+        if (!$portfolio) {
+            abort(404);
+        }
 
-        $user =  DB::table('users')
+        $user = DB::table('users')
             ->where('id', $portfolio->user_id)
             ->first();
 
-        $portfolioTypes = $this->portfolioTypes;
-        $title = $portfolio->title;
+        if (!$user) {
+            abort(404);
+        }
 
-        return view('portfolio.view', compact('title', 'user', 'portfolio', 'portfolioTypes', 'urlClicked'));
+        $portfolioTypes = $this->portfolioTypes;
+        $typeName = CommonLib::getTypeName($portfolio->type, 'Webサイト');
+        $portfolioTitle = $portfolio->title ?: ($user->name . 'のポートフォリオ');
+
+        $title = "{$portfolioTitle}（{$user->name}）｜{$typeName}のポートフォリオ";
+        $meta_description = $portfolio->description
+            ? Str::limit(preg_replace('/\s+/u', ' ', trim($portfolio->description)), 130)
+            : "{$user->name}（{$typeName}）の登録ポートフォリオ「{$portfolioTitle}」の詳細ページです。実績とWebサイトを確認できます。";
+
+        $meta_image_path = $portfolio->icon_path
+            ? asset('portfolioimages/' . $portfolio->icon_path)
+            : asset('img/hero-visual.png');
+
+        $json_ld = [];
+        if ($portfolio->display_flag && $portfolio->verified_at) {
+            $categorySlug = CommonLib::getCategorySlug($portfolio->type);
+            $json_ld = [
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'トップ', 'item' => url('/')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => $typeName . '一覧', 'item' => route('categoryPortfolio', ['slug' => $categorySlug])],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $portfolioTitle, 'item' => route('viewPortfolio', ['id' => $portfolio->id])],
+                    ],
+                ],
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'CreativeWork',
+                    'name' => $portfolioTitle,
+                    'description' => $meta_description,
+                    'url' => route('viewPortfolio', ['id' => $portfolio->id]),
+                    'image' => $meta_image_path,
+                    'genre' => $typeName,
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => $user->name,
+                        'url' => route('viewProfile', ['id' => $user->id]),
+                    ],
+                ],
+            ];
+        }
+
+        return view('portfolio.view', compact(
+            'title',
+            'meta_description',
+            'meta_image_path',
+            'json_ld',
+            'user',
+            'portfolio',
+            'portfolioTypes',
+            'urlClicked'
+        ));
     }
+
     public function viewEditPortfolio($id)
     {
         $user = Auth::user();
@@ -174,10 +215,14 @@ class PortfolioController extends Controller
         $portfolio = DB::table('portfolios')
             ->where('id', $id)
             ->first();
-        \Debugbar::addMessage($portfolio);
+
+        if (!$portfolio) {
+            abort(404);
+        }
 
         $portfolioTypes = $this->portfolioTypes;
+        $title = 'ポートフォリオ編集・所有者認証';
 
-        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes'));
+        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title'));
     }
 }

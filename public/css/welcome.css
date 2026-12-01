@@ -223,6 +223,8 @@
 }
 
 .category-pill-btn {
+  display: inline-block;
+  text-decoration: none;
   padding: 6px 14px;
   font-size: 13px;
   font-weight: 600;
@@ -236,6 +238,7 @@
 }
 
 .category-pill-btn:hover {
+  text-decoration: none;
   background: #EEF2FF;
   color: #4F46E5;
   border-color: #C7D2FE;

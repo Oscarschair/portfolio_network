@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /admin/
+Disallow: /myprofile
+Disallow: /portfolio/mod/
+Disallow: /revoke_request
+Disallow: /password/
+Disallow: /email/
+
+Sitemap: https://portfolio-network.oscarchair.jp/sitemap.xml
