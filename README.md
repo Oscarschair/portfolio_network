@@ -20,7 +20,6 @@
 git clone [repository_url]
 cd portfolio_network
 composer install
-npm install
 ```
 
 ### 2. 環境変数の設定
@@ -57,20 +56,18 @@ docker-compose exec app php artisan migrate
 **Windows環境での注意：**
 もし `public/userimages` や `public/portfolioimages` がシンボリックリンクとしてチェックアウトされてしまっている場合は、手動でフォルダとして作り直してください。
 
-### 6. フロントエンドのビルド
-```bash
-npm run dev
-```
+### 6. フロントエンドアセットの管理
+本プロジェクトではバンドラ（Laravel Mix / Vite）を使用せず、`public/css/` および `public/js/` 配下の静的ファイルを直接編集・配信します（`npm` によるビルドは不要です）。
 
 ### 7. キャッシュクリアとアセット更新
-開発中にCSSやJSを変更した際は、以下のコマンドでキャッシュをクリアしてください。
+開発中にCSSやJS、Bladeテンプレートを変更した際は、必要に応じて以下のコマンドでキャッシュをクリアしてください。
 ```bash
 docker-compose exec app php artisan view:clear
 docker-compose exec app php artisan cache:clear
 ```
 
 ## 各種ツール・ライブラリ
-- **バックエンド**: Laravel 11 / PHP 8.3 Apache (Docker)
+- **バックエンド**: Laravel 11 / PHP 8.4 Apache (Docker)
 - **データベース**: MySQL 8.0 (Docker) / phpMyAdmin (`http://localhost:8081/`)
 - **フロントエンド設計**: **Vanilla CSS / JavaScript (jQuery)**。モダンなデザインシステム（Indigo/Violetテーマ）を独自実装。
 - **特殊ライブラリ**: 

@@ -113,10 +113,11 @@ DEPLOY_DIR=~/web/portfolio-network.oscarchair.jp/
 ```
 
 ### 5.2 デプロイ実行フロー
-1. **アセットビルド**: `npm run build`（または `npm run prod`）を実行
-2. **アーカイブ生成**: 不要なキャッシュや `.git` を除外し `deploy.zip` を作成
-3. **サーバー転送**: SSH/SCP 経由で `deploy.zip` を転送
-4. **リモート適用コマンド**:
+> フロントエンドアセット（`public/css/`, `public/js/`）は静的ファイル直接管理のため、`npm` ビルド工程は不要です（[ADR-0002](file:///c:/Users/user/git/portfolio_network/docs/adr/0002-remove-unused-laravel-mix-scaffolding.md) 参照）。
+
+1. **アーカイブ生成**: 不要なキャッシュや `.git` を除外し `deploy.zip` を作成
+2. **サーバー転送**: SSH/SCP 経由で `deploy.zip` を転送
+3. **リモート適用コマンド**:
    ```bash
    cd ~/web/portfolio-network.oscarchair.jp/
    unzip -o deploy.zip && rm deploy.zip

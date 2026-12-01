@@ -29,7 +29,7 @@ Windows環境でGitからCloneした際、これらのディレクトリが単�
 ## ベストプラクティス
 - `.env` ファイルに依存する設定は必ず `config/` でデフォルト値を拾うようにする。
 - デバッグ時は `laravel-debugbar` を活用。
-- Tailwindなどではなく純粋なCSSやAssetコンパイルにMix(`webpack.mix.js`)が使用されているため、フロントエンドの修正には `npm run dev` などを実行してください。
+- フロントエンドはバンドラ（Laravel Mix / Vite）を使用せず、`public/css/` および `public/js/` 配下の純粋な Vanilla CSS / JS ファイルを直接編集・配信します（`npm` ビルドは不要です）。
 
 ## デザイン & UI/UX ガイドライン
 

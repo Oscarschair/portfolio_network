@@ -11,7 +11,7 @@ This skill focuses on using Docker (`docker-compose`) to create a consistent and
 
 ### 1. Application Architecture (Dockerized)
 The project relies on a 3-container orchestration defined in `docker-compose.yml`:
-- **app**: PHP 8.3 with Apache server (mapped to port 8080). It mounts the current directory `/var/www/html` to provide live code reloading.
+- **app**: PHP 8.4 with Apache server (mapped to port 8080). It mounts the current directory `/var/www/html` to provide live code reloading.
 - **mysql**: MySQL 8.0 database (mapped to port 3306). Persistent volume attached to `mysql_data`.
 - **phpmyadmin**: GUI for MySQL database management (mapped to port 8081).
 
@@ -24,7 +24,7 @@ The project relies on a 3-container orchestration defined in `docker-compose.yml
 Since the application runs inside Docker, all PHP-based commands should ideally be executed *within* the `app` container to ensure environment parity (PHP versions, extensions).
 - Run migrations: `docker-compose exec app php artisan migrate`
 - Clear cache: `docker-compose exec app php artisan route:clear`
-However, NPM tasks like `npm run dev` or Windows-specific `php artisan storage:link` (for Junction points over faulty Linux symlinks) can sometimes be run natively on the host machine.
+However, Windows-specific tasks like `php artisan storage:link` (for Junction points over faulty Linux symlinks) can sometimes be run natively on the host machine.
 
 ## Best Practices
 - **Persistence**: Ensure MySQL data persists in `mysql_data` so migrations/seeders do not drop unexpectedly.
