@@ -1,23 +1,47 @@
 # -*- coding: utf-8 -*-
 """
 Portfolio Network - Lolipop 本番自動デプロイ & 必須4大ヘルスチェックスクリプト
-グローバルルール完全準拠:
-1. vendor シンボリックリンク混入検知ガードレール (Zero Symlink Policy)
-2. git pull origin main & migrate --force
-3. 4大ヘルスチェック:
-   (1) Autoloader検証: php8.4 artisan --version
-   (2) ルーティング検証: php8.4 artisan route:list
+docs/deployment.md 正本仕様準拠:
+1. deploy.zip 生成 (public/userimages, public/portfolioimages, .env 等を除外し本番データを100%保護)
+2. SFTP 転送 & unzip -o 展開
+3. vendor シンボリックリンク混入検知ガードレール (Zero Symlink Policy)
+4. 必須4大ヘルスチェック:
+   (1) Autoloader検証: /usr/local/php/8.4/bin/php artisan --version
+   (2) ルーティング検証: /usr/local/php/8.4/bin/php artisan route:list
    (3) キャッシュ最新化: config:clear / cache:clear / view:clear / route:clear
    (4) 外部HTTP疎通確認: /, /sitemap.xml, /llms.txt, /category/web-designer が HTTP 200 を返すこと
 """
 
+import io
 import os
+import posixpath
 import sys
 import urllib.request
+import zipfile
 import paramiko
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ENV_DEPLOY_PATH = os.path.join(ROOT_DIR, ".env.deploy")
+PHP_BIN = "/usr/local/php/8.4/bin/php"
+
+INCLUDE_ITEMS = [
+    "app",
+    "config",
+    "database",
+    "public",
+    "resources",
+    "routes",
+    "artisan",
+    ".htaccess",
+]
+
+EXCLUDE_PREFIXES = (
+    "public/userimages/",
+    "public/portfolioimages/",
+    "public/hot",
+    "public/storage",
+)
+
 HEALTH_URLS = [
     "https://portfolio-network.oscarchair.jp/",
     "https://portfolio-network.oscarchair.jp/sitemap.xml",
@@ -40,12 +64,43 @@ def load_deploy_env():
     return cfg
 
 
+def build_deploy_zip_bytes():
+    buf = io.BytesIO()
+    count = 0
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for item in INCLUDE_ITEMS:
+            abs_item = os.path.join(ROOT_DIR, item)
+            if not os.path.exists(abs_item):
+                continue
+            if os.path.isfile(abs_item):
+                zf.write(abs_item, item.replace("\\", "/"))
+                count += 1
+            else:
+                for dirpath, _, filenames in os.walk(abs_item):
+                    for fn in filenames:
+                        full = os.path.join(dirpath, fn)
+                        rel = os.path.relpath(full, ROOT_DIR).replace("\\", "/")
+                        if any(rel == p.rstrip("/") or rel.startswith(p) for p in EXCLUDE_PREFIXES):
+                            continue
+                        zf.write(full, rel)
+                        count += 1
+    buf.seek(0)
+    return buf, count
+
+
 def run_ssh_cmd(client, cmd):
-    stdin, stdout, stderr = client.exec_command(cmd, timeout=90)
+    stdin, stdout, stderr = client.exec_command(cmd, timeout=120)
     exit_code = stdout.channel.recv_exit_status()
     out = stdout.read().decode("utf-8", errors="replace").strip()
     err = stderr.read().decode("utf-8", errors="replace").strip()
     return exit_code, out, err
+
+
+def resolve_remote_dir(client, deploy_dir):
+    code, out, _ = run_ssh_cmd(client, f"cd {deploy_dir} && pwd")
+    if code != 0 or not out:
+        raise RuntimeError(f"Failed to resolve remote directory: {deploy_dir}")
+    return out.splitlines()[-1].strip()
 
 
 def main():
@@ -56,45 +111,60 @@ def main():
     password = cfg["SSH_PASS"]
     deploy_dir = cfg["DEPLOY_DIR"]
 
-    print(f"[1/6] Connecting to {user}@{host}:{port} ...")
+    print("[1/6] Building deploy.zip archive in memory ...")
+    zip_buf, file_count = build_deploy_zip_bytes()
+    print(f"  Packaged {file_count} files ({len(zip_buf.getvalue()) // 1024} KB)")
+
+    print(f"[2/6] Connecting to {user}@{host}:{port} ...")
     client = paramiko.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    client.connect(hostname=host, port=port, username=user, password=password, timeout=30)
+    client.connect(
+        hostname=host,
+        port=port,
+        username=user,
+        password=password,
+        allow_agent=False,
+        look_for_keys=False,
+        timeout=30,
+    )
 
     try:
-        # Guardrail: vendor symlink check
-        print("[2/6] Checking Zero-Symlink Isolation Guardrail ...")
-        code, out, err = run_ssh_cmd(client, f"cd {deploy_dir} && if [ -L vendor ]; then echo SYMLINK_DETECTED; fi && find vendor -maxdepth 2 -type l 2>/dev/null | head -n 5")
+        abs_remote_dir = resolve_remote_dir(client, deploy_dir)
+        remote_zip = posixpath.join(abs_remote_dir, "deploy.zip")
+
+        print(f"[3/6] Uploading deploy.zip to {remote_zip} & checking Zero-Symlink Guardrail ...")
+        code, out, _ = run_ssh_cmd(
+            client,
+            f"cd {abs_remote_dir} && if [ -L vendor ]; then echo SYMLINK_DETECTED; fi && find vendor -maxdepth 2 -type l 2>/dev/null | head -n 5",
+        )
         if "SYMLINK_DETECTED" in out or out != "":
             raise RuntimeError(f"Symlink detected in vendor directory! Aborting deploy: {out}")
 
-        # Git pull & migrate
-        print("[3/6] Pulling latest main branch & running migrations ...")
-        pull_cmd = f"cd {deploy_dir} && git pull origin main && php8.4 artisan migrate --force"
-        code, out, err = run_ssh_cmd(client, pull_cmd)
-        print(out)
-        if code != 0:
-            raise RuntimeError(f"Remote git pull / migrate failed (exit={code}): {err}")
+        sftp = client.open_sftp()
+        try:
+            sftp.putfo(zip_buf, remote_zip)
+        finally:
+            sftp.close()
 
-        # Health Check 1 & 2 & 3: Autoloader, Route list, Cache clear
-        print("[4/6] Running Laravel Health Checks (Autoloader / Routes / Cache Clear) ...")
-        hc_cmd = (
-            f"cd {deploy_dir} && "
-            "php8.4 artisan --version && "
-            "php8.4 artisan config:clear && "
-            "php8.4 artisan cache:clear && "
-            "php8.4 artisan view:clear && "
-            "php8.4 artisan route:clear && "
-            "php8.4 artisan route:list --columns=Method,URI,Name | head -n 30"
+        print("[4/6] Extracting archive, migrating DB, and running Laravel Health Checks ...")
+        apply_cmd = (
+            f"cd {abs_remote_dir} && "
+            "unzip -oq deploy.zip && rm -f deploy.zip && "
+            f"{PHP_BIN} artisan --version && "
+            f"{PHP_BIN} artisan migrate --force && "
+            f"{PHP_BIN} artisan config:clear && "
+            f"{PHP_BIN} artisan cache:clear && "
+            f"{PHP_BIN} artisan view:clear && "
+            f"{PHP_BIN} artisan route:clear && "
+            f"{PHP_BIN} artisan route:list | head -n 25"
         )
-        code, out, err = run_ssh_cmd(client, hc_cmd)
+        code, out, err = run_ssh_cmd(client, apply_cmd)
         print(out)
         if code != 0:
-            raise RuntimeError(f"Artisan health check failed (exit={code}): {err}")
+            raise RuntimeError(f"Remote apply / artisan health check failed (exit={code}): {err}")
     finally:
         client.close()
 
-    # Health Check 4: External HTTP 200 Verification
     print("[5/6] Verifying External HTTP 200 Responses ...")
     for url in HEALTH_URLS:
         req = urllib.request.Request(url, headers={"User-Agent": "PortfolioNetwork-DeployHealthCheck/1.0"})
