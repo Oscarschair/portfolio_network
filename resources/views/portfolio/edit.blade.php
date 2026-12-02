@@ -14,9 +14,13 @@
           ポートフォリオ編集・認証
         </h2>
 
-        @if(session('portfolio_add_notice') || !empty($meta_refresh_notice))
-          <div style="background: #EEF2FF; border: 1px solid #C7D2FE; color: #1E1B4B; padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
-            {{ session('portfolio_add_notice') ?? $meta_refresh_notice }}
+        @php
+          $topNotice = session('portfolio_add_notice') ?? ($meta_refresh_notice ?? ($verify_success_notice ?? null));
+          $isVerifySuccessNotice = !empty($verify_success_notice) && !session('portfolio_add_notice') && empty($meta_refresh_notice);
+        @endphp
+        @if($topNotice)
+          <div style="background: {{ $isVerifySuccessNotice ? '#ECFDF5' : '#EEF2FF' }}; border: 1px solid {{ $isVerifySuccessNotice ? '#A7F3D0' : '#C7D2FE' }}; color: {{ $isVerifySuccessNotice ? '#065F46' : '#1E1B4B' }}; padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; font-weight: 500;">
+            {{ $topNotice }}
           </div>
         @endif
 
@@ -128,31 +132,79 @@
                 @endif
 
                 <div class="auth-info-card">
-                  <p style="margin-bottom: 8px; font-weight: 700; color: #0F172A;">💡 認証手順：</p>
-                  <ol style="padding-left: 20px; margin: 0; line-height: 1.6;">
-                    <li>「認証用ファイルをダウンロード」をクリックして HTML ファイルを取得します。</li>
-                    <li>サイトのルートディレクトリまたは指定パスへアップロードします。</li>
-                    <li>「今すぐ認証する」をクリックして検証を実行します。</li>
-                  </ol>
+                  <p style="margin-bottom: 6px; font-weight: 700; color: #0F172A;">いずれか1つの方法で所有権を確認し、下の「今すぐ認証する」を押してください</p>
+                  <p style="margin-bottom: 14px; font-size: 0.85rem; color: #475569;">STUDIO・WordPress・Wix・GitHub Pages 等、ファイルを直接置けないサービスでも「方法1」または「方法2」で数分で認証できます。</p>
+
+                  <div class="auth-methods-list">
+                    <!-- 方法1: metaタグ -->
+                    <div class="auth-method-box">
+                      <div class="auth-method-header">
+                        <span class="auth-method-badge recommended">おすすめ</span>
+                        <strong>方法1：&lt;meta&gt; タグをサイトの &lt;head&gt; 内に設置</strong>
+                      </div>
+                      <p class="auth-method-desc">サイトのカスタムコード（&lt;head&gt;内）に以下のタグを貼り付けて公開してください。</p>
+                      <div class="auth-code-row">
+                        <code id="metaTagSnippetCode" class="auth-code-block">{{ $metaTagSnippet }}</code>
+                        <button type="button" class="btn btn-secondary btn-sm js-copy-code" data-copy-target="#metaTagSnippetCode" data-verify-step="copy_meta_tag" data-portfolio-id="{{ $portfolio->id }}">コピー</button>
+                      </div>
+                    </div>
+
+                    <!-- 方法2: 認定バッジリンク -->
+                    <div class="auth-method-box">
+                      <div class="auth-method-header">
+                        <span class="auth-method-badge">ノーコード対応</span>
+                        <strong>方法2：認定リンクバッジをページ内に設置</strong>
+                      </div>
+                      <p class="auth-method-desc">フッターやプロフィール欄などに以下のリンクまたはHTMLコードを設置してください（このポートフォリオ詳細ページへのリンクであればテキストリンクでも認証可能です）。</p>
+                      <div class="auth-badge-preview">
+                        <span class="auth-badge-preview-label">表示イメージ：</span>
+                        {!! $badgeHtmlSnippet !!}
+                      </div>
+                      <div class="auth-code-row">
+                        <code id="badgeHtmlSnippetCode" class="auth-code-block">{{ $badgeHtmlSnippet }}</code>
+                        <button type="button" class="btn btn-secondary btn-sm js-copy-code" data-copy-target="#badgeHtmlSnippetCode" data-verify-step="copy_badge_link" data-portfolio-id="{{ $portfolio->id }}">コピー</button>
+                      </div>
+                    </div>
+
+                    <!-- 方法3: HTMLファイル配置 -->
+                    <div class="auth-method-box">
+                      <div class="auth-method-header">
+                        <span class="auth-method-badge">独自サーバー向け</span>
+                        <strong>方法3：認証用HTMLファイルをアップロード</strong>
+                      </div>
+                      <p class="auth-method-desc">ダウンロードした <code>{{ $portfolio->first_token }}.html</code> をサイトのルートディレクトリへ配置してください。</p>
+                      <form action="{{ route('editPortfolio', ['id' => $portfolio->id])}}" id="PortfolioModForm_downloadAuthentication" method="post" style="margin-top: 8px;">
+                        @csrf
+                        <input type="hidden" name="updateMethod" value="downloadAuthentication">
+                        <button name="submit" class="btn btn-secondary btn-sm" type="submit">認証用ファイルをダウンロード</button>
+                      </form>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="btn-group-row">
                   <form action="{{ route('editPortfolio', ['id' => $portfolio->id])}}" id="PortfolioModForm_authenticateNow" method="post">
                     @csrf
                     <input type="hidden" name="updateMethod" value="authenticateNow">
-                    <button name="submit" class="btn btn-primary btn-sm" type="submit">今すぐ認証する</button>
-                  </form>
-                  <form action="{{ route('editPortfolio', ['id' => $portfolio->id])}}" id="PortfolioModForm_downloadAuthentication" method="post">
-                    @csrf
-                    <input type="hidden" name="updateMethod" value="downloadAuthentication">
-                    <button name="submit" class="btn btn-secondary btn-sm" type="submit">認証用ファイルをダウンロード</button>
+                    <button name="submit" class="btn btn-primary" type="submit">今すぐ認証して公開する</button>
                   </form>
                 </div>
               @else
-                <span class="status-badge verified">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                  認証完了 ({{$portfolio->verified_at}})
-                </span>
+                <div class="verified-status-row">
+                  <span class="status-badge verified">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    認証完了 ({{$portfolio->verified_at}})
+                  </span>
+                  <div class="verified-actions-row">
+                    <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}" class="btn btn-secondary btn-sm">公開ページを見る</a>
+                    @php
+                      $shareUrl = route('viewPortfolio', ['id' => $portfolio->id]);
+                      $shareTitle = $portfolio->title ?: 'ポートフォリオ';
+                      $xIntentUrl = 'https://twitter.com/intent/tweet?text=' . rawurlencode('Portfolio Networkに「' . $shareTitle . '」を公開しました！') . '&url=' . rawurlencode($shareUrl) . '&hashtags=PortfolioNetwork,ポートフォリオ';
+                    @endphp
+                    <a href="{{ $xIntentUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-social-share" data-share-platform="x_twitter" data-portfolio-id="{{ $portfolio->id }}">Xで公開をシェアする</a>
+                  </div>
+                </div>
               @endif
             </div>
           </div>

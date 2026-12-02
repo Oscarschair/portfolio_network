@@ -111,6 +111,76 @@
       </div>
     @endif
 
+    @if(!empty($category_guide))
+      <!-- 職種別ポートフォリオ見どころ・制作ポイント -->
+      <section class="category-guide-section animate-box-up" aria-label="{{ $category_name ?? '職種' }}のポートフォリオ解説">
+        <div class="category-guide-header">
+          <span class="category-guide-eyebrow">CREATOR &amp; CLIENT GUIDE</span>
+          <h2 class="category-guide-title">{{ $category_name ?? 'クリエイター' }}のポートフォリオで見るべき・伝えるべき3つのポイント</h2>
+          <p class="category-guide-lead">{{ $category_guide['audience_note'] }}</p>
+        </div>
+
+        <div class="category-checkpoints-grid">
+          @foreach($category_guide['checkpoints'] as $idx => $cp)
+            <article class="category-checkpoint-card">
+              <span class="category-checkpoint-num">0{{ $idx + 1 }}</span>
+              <h3 class="category-checkpoint-title">{{ $cp['title'] }}</h3>
+              <p class="category-checkpoint-body">{{ $cp['body'] }}</p>
+            </article>
+          @endforeach
+        </div>
+
+        @if(!empty($category_guide['faqs']))
+          <div class="category-faq-block">
+            <h2 class="category-faq-title">{{ $category_name ?? 'クリエイター' }}のポートフォリオに関するよくある質問（FAQ）</h2>
+            <div class="category-faq-list">
+              @foreach($category_guide['faqs'] as $faqIdx => $faq)
+                <details class="category-faq-item" {{ $faqIdx === 0 ? 'open' : '' }}>
+                  <summary class="category-faq-question">
+                    <span>Q. {{ $faq['q'] }}</span>
+                    <span class="category-faq-toggle" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="category-faq-answer">
+                    <p>{{ $faq['a'] }}</p>
+                  </div>
+                </details>
+              @endforeach
+            </div>
+          </div>
+        @endif
+
+        @if(!empty($related_columns))
+          <div class="category-related-columns">
+            <h3 class="category-related-title">あわせて読みたい関連コラム</h3>
+            <div class="category-related-list">
+              @foreach($related_columns as $relCol)
+                <a href="{{ route('columns.show', ['slug' => $relCol['slug']]) }}" class="category-related-card">
+                  <span class="category-related-cat">{{ $relCol['category'] }}</span>
+                  <span class="category-related-name">{{ $relCol['title'] }}</span>
+                  <span class="category-related-arrow">記事を読む →</span>
+                </a>
+              @endforeach
+            </div>
+          </div>
+        @endif
+
+        <div class="category-bottom-cta">
+          <div class="category-bottom-cta-text">
+            <h3>{{ $category_name ?? 'クリエイター' }}としてポートフォリオを公開しませんか？</h3>
+            <p>独自サイトやノーコードサイトのURLを入力するだけでOGP情報を自動取得。metaタグ・認定バッジ・HTMLファイルのいずれかで数分で認証公開できます。</p>
+          </div>
+          <div class="category-bottom-cta-actions">
+            @guest
+              <a href="{{ route('register') }}" class="btn-category-cta-primary" data-track-cta="category_guide_register">無料で掲載をはじめる</a>
+            @else
+              <a href="{{ route('myprofile') }}" class="btn-category-cta-primary" data-track-cta="category_guide_myprofile">マイページから登録する</a>
+            @endguest
+            <a href="{{ route('columns.index') }}" class="btn-category-cta-secondary">活用コラムを見る</a>
+          </div>
+        </div>
+      </section>
+    @endif
+
   </div>
 </div>
 @endsection

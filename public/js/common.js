@@ -148,13 +148,64 @@
 			});
 		});
 
-		// 8. 所有者認証ファイルDL操作 (portfolio_verify_attempt)
+		// 8. 所有者認証操作 (portfolio_verify_attempt) & コードコピー
 		$(document).on('submit', 'form#PortfolioModForm_downloadAuthentication', function () {
 			var match = pagePath.match(/\/portfolio\/mod\/(\d+)/);
 			pushEvent({
 				event: 'portfolio_verify_attempt',
 				verify_step: 'download_file',
 				portfolio_id: match ? match[1] : '',
+				verify_attempt_count: 1
+			});
+		});
+
+		$(document).on('click', '.js-copy-code', function () {
+			var $btn = $(this);
+			var targetSelector = $btn.attr('data-copy-target');
+			var targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+			if (!targetEl) return;
+
+			var text = targetEl.textContent || targetEl.innerText || '';
+			var originalLabel = $btn.data('original-label') || $.trim($btn.text());
+			$btn.data('original-label', originalLabel);
+
+			var markCopied = function () {
+				$btn.text('コピーしました');
+				setTimeout(function () {
+					$btn.text(originalLabel);
+				}, 2000);
+			};
+
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+					var ta = document.createElement('textarea');
+					ta.value = text;
+					ta.setAttribute('readonly', '');
+					ta.style.position = 'absolute';
+					ta.style.left = '-9999px';
+					document.body.appendChild(ta);
+					ta.select();
+					try { document.execCommand('copy'); } catch (e) {}
+					document.body.removeChild(ta);
+					markCopied();
+				});
+			} else {
+				var ta = document.createElement('textarea');
+				ta.value = text;
+				ta.setAttribute('readonly', '');
+				ta.style.position = 'absolute';
+				ta.style.left = '-9999px';
+				document.body.appendChild(ta);
+				ta.select();
+				try { document.execCommand('copy'); } catch (e) {}
+				document.body.removeChild(ta);
+				markCopied();
+			}
+
+			pushEvent({
+				event: 'portfolio_verify_attempt',
+				verify_step: $btn.attr('data-verify-step') || 'copy_snippet',
+				portfolio_id: String($btn.attr('data-portfolio-id') || ''),
 				verify_attempt_count: 1
 			});
 		});

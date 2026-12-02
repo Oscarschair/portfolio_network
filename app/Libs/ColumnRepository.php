@@ -120,4 +120,15 @@ class ColumnRepository
         }
         return $result;
     }
+
+    public static function findByCategorySlug(string $slug): array
+    {
+        $matched = [];
+        foreach (self::all() as $article) {
+            if (in_array($slug, $article['related_category_slugs'] ?? [], true)) {
+                $matched[] = $article;
+            }
+        }
+        return $matched;
+    }
 }

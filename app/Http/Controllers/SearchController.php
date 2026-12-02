@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Libs\CategoryGuideRepository;
+use App\Libs\ColumnRepository;
 use App\Libs\CommonLib;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -56,6 +58,11 @@ class SearchController extends Controller
             'site_search_count' => 1,
         ];
 
+        $category_guide = CategoryGuideRepository::findBySlug($slug);
+        $related_columns = ColumnRepository::findByCategorySlug($slug);
+        $category_name = $category['name'];
+        $category_slug = $slug;
+
         $json_ld = [
             [
                 '@context' => 'https://schema.org',
@@ -74,6 +81,25 @@ class SearchController extends Controller
             ],
         ];
 
+        if ($category_guide && !empty($category_guide['faqs'])) {
+            $faqEntities = [];
+            foreach ($category_guide['faqs'] as $faq) {
+                $faqEntities[] = [
+                    '@type' => 'Question',
+                    'name' => $faq['q'],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $faq['a'],
+                    ],
+                ];
+            }
+            $json_ld[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => $faqEntities,
+            ];
+        }
+
         return view('search', compact(
             'portfolios',
             'portfolioTypes',
@@ -83,6 +109,10 @@ class SearchController extends Controller
             'keyword',
             'heading',
             'category_intro',
+            'category_guide',
+            'related_columns',
+            'category_name',
+            'category_slug',
             'title',
             'meta_description',
             'canonical_url',

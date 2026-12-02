@@ -73,7 +73,7 @@
   - `card_list_section`（カード掲載枠: `top_latest` / `search_results` / `creator_profile`）
   - `search_keyword`（サイト内検索キーワード）
   - `share_platform`（SNSシェア媒体: `x_twitter` / `facebook`）
-  - `verify_step`（所有者認証ステップ: `download_file` / `verify_failed`）
+  - `verify_step`（所有者認証ステップ: `download_file` / `copy_meta_tag` / `copy_badge_link` / `verify_failed`）
   - `nav_item_text`（ヘッダー・フッター項目名）
   - `guide_topic_title`（ガイド展開項目名 / 記事スラッグ共用時 `article_slug`, `article_category` も登録）
   （※ `article_slug`, `article_category` を含め全19イベントディメンション＋1ユーザーディメンション＝計20項目、GA4標準上限50枠に対して十分な余裕あり）

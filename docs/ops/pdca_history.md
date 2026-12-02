@@ -7,9 +7,9 @@
 ## 📋 優先改善バックログ（次回以降の自動実行キュー）
 
 - [x] **P1（登録CVR改善）**: マイページ「新規ポートフォリオの追加」時に、入力されたURLから `<title>`・`meta description`・OGP画像を自動取得して初期値セットする機能（30秒登録体験の実現） ※ 2026-12-02 完了
-- [ ] **P2（認証率＆被リンク獲得改善）**: HTMLファイル配置だけでなく、サイト内 `<meta>` タグまたは「Portfolio Network 掲載認定バッジ（リンクタグ）」設置でも所有者認証が完了するマルチ認証方式の実装（STUDIO等のノーコード勢対応＋自然被リンク獲得）
+- [x] **P2（認証率＆被リンク獲得改善）**: HTMLファイル配置だけでなく、サイト内 `<meta>` タグまたは「Portfolio Network 掲載認定バッジ（リンクタグ）」設置でも所有者認証が完了するマルチ認証方式の実装（STUDIO等のノーコード勢対応＋自然被リンク獲得） ※ 2026-12-03 完了
 - [x] **P3（SEOロングテール集客基盤）**: ブランドデザイン（Indigo/Violet・1200px幅・`layouts.app`・読了計測 `.column-article-end`）に100%統一された「ポートフォリオ活用コラム（`/columns`）」機能の構築と第1弾記事（Web/UIデザイナー向けポートフォリオ設計ガイド）公開 ※ 2026-12-02 完了
-- [ ] **P4（職種別LP強化）**: 7職種ランディングページ（`/category/{slug}`）への `FAQPage` JSON-LD 構造化データおよび職種別チェックポイント解説セクションの追加
+- [x] **P4（職種別LP強化）**: 7職種ランディングページ（`/category/{slug}`）への `FAQPage` JSON-LD 構造化データおよび職種別チェックポイント解説セクションの追加 ※ 2026-12-03 完了
 - [ ] **P5（SNSバイラル導線）**: ポートフォリオ認証・公開完了時にワンクリックでX（旧Twitter）へ動的OGPカード付き投稿ができるシェア促進バナーの実装
 - [ ] **P6（需要側マッチング強化）**: プロフィール・作品カードへの「案件相談可」ステータス表示やスキルキーワードタグ絞り込み導線の拡充
 - [ ] **継続（データドリブン改善）**: GA4（`site_search_submit` 0件キーワード・離脱箇所）および Search Console（高表示×低CTRクエリのタイトル/スニペット改善・新出クエリ対応コラム追加）の継続実施
@@ -50,3 +50,19 @@
 - **次回候補**:
   - **P2**: `<meta name="portfolio-authentication">` タグや認定バッジリンクによるマルチ所有者認証（ノーコード勢対応＋被リンク獲得）
   - **P4**: 7職種LP（`/category/{slug}`）への `FAQPage` 構造化データ＆職種別見どころ解説追加
+
+### 2026-12-03（Day 3：マルチ所有者認証システム導入 ＆ 7職種LPのFAQPage・解説強化）
+- **実施前の実測KPI（直近28日 `latest_growth_metrics.json`）**:
+  - 公開コンテンツ数（sitemap実測）: `total_urls: 17`（`portfolios: 0`, `profiles: 1`, `categories: 7`, `columns: 2`）
+  - GA4（28日）: Direct 10セッション / 10ユーザー / 11PV（自然検索 0 / サイト内検索 0 / 主要CVイベント 0）
+  - Search Console: 7クエリ（会社名・ログイン関連のみ・0クリック）、`sitemap.xml` エラー0・警告0
+- **実施内容**:
+  1. **P2（認証率＆被リンク獲得改善）: マルチ所有者認証（`App\Libs\PortfolioVerifier`）**:
+     - `UrlMetaFetcher::fetchRawHtml()` を基盤とし、従来のHTMLファイル配置に加えて **① `<meta name="portfolio-authentication">` タグ設置認証**、**② 認定リンクバッジ（`/portfolio/{id}` への被リンク）設置認証** の計3方式に対応（ソフト404誤認証・SSRF防止も強化）。
+     - `resources/views/portfolio/edit.blade.php` と `editportfolio.css`・`common.js` を刷新し、ノーコード勢向けのワンクリックコピーボタン、認証完了後の公開ページ導線＆Xシェア導線を追加。`resources/views/static/guide.blade.php` も同期更新。
+  2. **P4（職種別LP強化）: 7職種LP（`/category/{slug}`）解説・FAQPage JSON-LD 実装**:
+     - `App\Libs\CategoryGuideRepository` を新設し、全7職種それぞれに「見るべき・伝えるべき3つのポイント」「よくある質問（FAQ 3問）」「関連コラム」「無料掲載CTA」を追加。
+     - `SearchController::category` より `FAQPage` JSON-LD スキーマを自動配信し、`resources/views/search.blade.php` / `search.css` で PC・SP（375px）崩れのないレスポンシブ表示を構築。
+- **次回候補**:
+  - **コラム第2弾追加**: エンジニア・Webディレクター・イラストレーター等の未網羅職種やノーコード（STUDIO/Notion）ポートフォリオ公開ノウハウ記事の追加
+  - **P5 / P6**: ポートフォリオ公開後のSNS拡散促進UIおよび「案件相談可」ステータス・スキルタグ絞り込み強化

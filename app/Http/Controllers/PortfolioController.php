@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Libs\CommonLib;
+use App\Libs\PortfolioVerifier;
 use App\Libs\UrlMetaFetcher;
 use Debugbar;
 use Illuminate\Http\Request;
@@ -38,6 +39,7 @@ class PortfolioController extends Controller
         \Debugbar::addMessage($id);
         $ga4_inline_event = null;
         $meta_refresh_notice = null;
+        $verify_success_notice = null;
 
         if ($request['updateMethod'] == 'iconupload') {
             if ($portfolio->icon_path != null) {
@@ -103,21 +105,18 @@ class PortfolioController extends Controller
                 echo $tmpHTML;
             }, $tmpFilename);
         } elseif ($request['updateMethod'] == 'authenticateNow') {
-            $first_token = $portfolio->first_token;
-            $url = (substr($portfolio->url, -1) == "/")
-                ? $portfolio->url . $first_token . ".html"
-                : $portfolio->url . "/" . $first_token . ".html";
+            $verifyRes = PortfolioVerifier::verify($portfolio);
 
-            $headers = @get_headers($url, 1);
-            $status_code = ($headers && isset($headers[0])) ? substr($headers[0], 9, 3) : "000";
-
-            if ($status_code == "200") {
+            if ($verifyRes['ok']) {
                 DB::table('portfolios')
                     ->where('id', $id)
                     ->update([
                         'verified_at' => DB::raw('NOW()'),
                         'display_flag' => '1',
+                        'failed_message' => null,
+                        'failed_at' => null,
                     ]);
+                $verify_success_notice = $verifyRes['message'];
                 $ga4_inline_event = [
                     'event' => 'cv_portfolio_verify_success',
                     'portfolio_id' => (string) $id,
@@ -127,7 +126,10 @@ class PortfolioController extends Controller
             } else {
                 DB::table('portfolios')
                     ->where('id', $id)
-                    ->update(['failed_message' => "認証ファイルが見つかりません", 'failed_at' => DB::raw('NOW()')]);
+                    ->update([
+                        'failed_message' => $verifyRes['message'],
+                        'failed_at' => DB::raw('NOW()'),
+                    ]);
                 $ga4_inline_event = [
                     'event' => 'portfolio_verify_attempt',
                     'verify_step' => 'verify_failed',
@@ -145,10 +147,7 @@ class PortfolioController extends Controller
             ->where('id', $id)
             ->first();
 
-        $portfolioTypes = $this->portfolioTypes;
-        $title = 'ポートフォリオ編集・所有者認証';
-
-        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title', 'ga4_inline_event', 'meta_refresh_notice'));
+        return $this->renderPortfolioEdit($user, $portfolio, $ga4_inline_event, $meta_refresh_notice, $verify_success_notice);
     }
 
     public function clickPortfolio(Request $request, $id)
@@ -253,9 +252,31 @@ class PortfolioController extends Controller
             abort(404);
         }
 
+        return $this->renderPortfolioEdit($user, $portfolio);
+    }
+
+    protected function renderPortfolioEdit(
+        $user,
+        $portfolio,
+        $ga4_inline_event = null,
+        $meta_refresh_notice = null,
+        $verify_success_notice = null
+    ) {
         $portfolioTypes = $this->portfolioTypes;
         $title = 'ポートフォリオ編集・所有者認証';
+        $metaTagSnippet = PortfolioVerifier::buildMetaTagSnippet((string) ($portfolio->second_token ?? ''));
+        $badgeHtmlSnippet = PortfolioVerifier::buildBadgeHtmlSnippet((int) $portfolio->id);
 
-        return view('portfolio.edit', compact('user', 'portfolio', 'portfolioTypes', 'title'));
+        return view('portfolio.edit', compact(
+            'user',
+            'portfolio',
+            'portfolioTypes',
+            'title',
+            'ga4_inline_event',
+            'meta_refresh_notice',
+            'verify_success_notice',
+            'metaTagSnippet',
+            'badgeHtmlSnippet'
+        ));
     }
 }

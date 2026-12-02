@@ -11,6 +11,29 @@ class UrlMetaFetcher
     private const MAX_REDIRECTS = 3;
 
     /**
+     * 外部URLのHTML文字列を安全に取得しUTF-8正規化して返す（SSRF対策済み）
+     */
+    public static function fetchRawHtml(string $url): array
+    {
+        $response = self::httpGetSafe($url, self::MAX_HTML_BYTES);
+        if (!$response['ok']) {
+            return [
+                'ok' => false,
+                'html' => '',
+                'effective_url' => $response['effective_url'] ?: $url,
+                'error' => $response['error'] ?: 'Fetch failed',
+            ];
+        }
+
+        return [
+            'ok' => true,
+            'html' => self::normalizeUtf8($response['body'], $response['content_type'] ?? ''),
+            'effective_url' => $response['effective_url'] ?: $url,
+            'error' => null,
+        ];
+    }
+
+    /**
      * 外部URLから title / description / og:image を安全に自動取得する
      */
     public static function fetch(string $url): array
@@ -24,13 +47,13 @@ class UrlMetaFetcher
             'error' => null,
         ];
 
-        $response = self::httpGetSafe($url, self::MAX_HTML_BYTES);
+        $response = self::fetchRawHtml($url);
         if (!$response['ok']) {
             $result['error'] = $response['error'];
             return $result;
         }
 
-        $html = self::normalizeUtf8($response['body'], $response['content_type'] ?? '');
+        $html = $response['html'];
         $effectiveUrl = $response['effective_url'] ?: $url;
 
         $meta = self::parseHtmlMeta($html, $effectiveUrl);
