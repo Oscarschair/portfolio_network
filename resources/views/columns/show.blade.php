@@ -101,6 +101,23 @@
           </div>
         @endif
 
+        @if(!empty($otherArticles))
+          <div class="column-other-articles">
+            <h2 class="column-related-title">あわせて読みたい他のコラム</h2>
+            <div class="column-other-list">
+              @foreach($otherArticles as $other)
+                <a href="{{ route('columns.show', ['slug' => $other['slug']]) }}" class="column-other-card">
+                  <div class="column-other-meta">
+                    <span class="column-cat-badge">{{ $other['category'] }}</span>
+                    <span class="column-meta-text">{{ $other['reading_time'] }}</span>
+                  </div>
+                  <div class="column-other-name">{{ $other['title'] }}</div>
+                </a>
+              @endforeach
+            </div>
+          </div>
+        @endif
+
         <div class="column-cta-box">
           <div class="column-cta-text">
             <h3>あなたのポートフォリオを今すぐ公開しよう</h3>

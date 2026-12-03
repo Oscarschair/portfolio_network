@@ -207,6 +207,146 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  align-items: center;
+}
+
+/* Viral X Share Promotion Banner & Dynamic OGP Preview */
+.verify-share-banner {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.verify-share-banner.is-celebration {
+  background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%);
+  border: 1px solid #C7D2FE;
+  margin-bottom: 22px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+}
+
+.verify-share-banner-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verify-share-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.verify-share-pill.is-subtle {
+  background: #EEF2FF;
+  color: #4F46E5;
+  border: 1px solid #C7D2FE;
+}
+
+.verify-share-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #1E293B;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.ogp-share-preview {
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.ogp-share-thumb {
+  width: 168px;
+  flex: 0 0 168px;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.ogp-share-thumb img {
+  width: 100%;
+  height: 100%;
+  min-height: 104px;
+  object-fit: cover;
+  display: block;
+}
+
+.ogp-share-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ogp-share-domain {
+  font-size: 11.5px;
+  color: #64748B;
+  word-break: break-all;
+}
+
+.ogp-share-title {
+  font-size: 0.94rem;
+  color: #0F172A;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.ogp-share-desc {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.verify-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-x-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #0F172A;
+  color: #FFFFFF !important;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #0F172A;
+  transition: transform 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-x-share:hover {
+  background: #1E293B;
+  transform: translateY(-1px);
+  color: #FFFFFF !important;
 }
 
 .btn-group-row {
@@ -273,5 +413,27 @@ input:checked + .slider:before {
   .edit-field-item {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+  .verify-share-banner,
+  .verify-share-banner.is-celebration {
+    padding: 14px;
+  }
+  .ogp-share-preview {
+    flex-direction: column;
+  }
+  .ogp-share-thumb {
+    width: 100%;
+    flex: none;
+    height: 150px;
+  }
+  .verify-share-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .verify-share-actions .btn-x-share,
+  .verify-share-actions .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 }

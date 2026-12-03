@@ -44,6 +44,9 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ChairOscar" />
+    <meta name="twitter:title" content="{{ $fullTitle }}" />
+    <meta name="twitter:description" content="{{ $resolvedDescription }}" />
+    <meta name="twitter:image" content="{{ $resolvedImage }}" />
 
     @if(!empty($json_ld))
         @foreach($json_ld as $schemaItem)

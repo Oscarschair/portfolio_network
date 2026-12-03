@@ -10,7 +10,7 @@
 - [x] **P2（認証率＆被リンク獲得改善）**: HTMLファイル配置だけでなく、サイト内 `<meta>` タグまたは「Portfolio Network 掲載認定バッジ（リンクタグ）」設置でも所有者認証が完了するマルチ認証方式の実装（STUDIO等のノーコード勢対応＋自然被リンク獲得） ※ 2026-12-03 完了
 - [x] **P3（SEOロングテール集客基盤）**: ブランドデザイン（Indigo/Violet・1200px幅・`layouts.app`・読了計測 `.column-article-end`）に100%統一された「ポートフォリオ活用コラム（`/columns`）」機能の構築と第1弾記事（Web/UIデザイナー向けポートフォリオ設計ガイド）公開 ※ 2026-12-02 完了
 - [x] **P4（職種別LP強化）**: 7職種ランディングページ（`/category/{slug}`）への `FAQPage` JSON-LD 構造化データおよび職種別チェックポイント解説セクションの追加 ※ 2026-12-03 完了
-- [ ] **P5（SNSバイラル導線）**: ポートフォリオ認証・公開完了時にワンクリックでX（旧Twitter）へ動的OGPカード付き投稿ができるシェア促進バナーの実装
+- [x] **P5（SNSバイラル導線）**: ポートフォリオ認証・公開完了時にワンクリックでX（旧Twitter）へ動的OGPカード付き投稿ができるシェア促進バナーの実装 ※ 2026-12-04 完了
 - [ ] **P6（需要側マッチング強化）**: プロフィール・作品カードへの「案件相談可」ステータス表示やスキルキーワードタグ絞り込み導線の拡充
 - [ ] **継続（データドリブン改善）**: GA4（`site_search_submit` 0件キーワード・離脱箇所）および Search Console（高表示×低CTRクエリのタイトル/スニペット改善・新出クエリ対応コラム追加）の継続実施
 
@@ -66,3 +66,21 @@
 - **次回候補**:
   - **コラム第2弾追加**: エンジニア・Webディレクター・イラストレーター等の未網羅職種やノーコード（STUDIO/Notion）ポートフォリオ公開ノウハウ記事の追加
   - **P5 / P6**: ポートフォリオ公開後のSNS拡散促進UIおよび「案件相談可」ステータス・スキルタグ絞り込み強化
+
+### 2026-12-04（Day 4：動的OGP付きXシェア促進バナー実装 ＆ エンジニア向け専門コラム第2弾公開）
+- **実施前の実測KPI（直近28日 `latest_growth_metrics.json`）**:
+  - 公開コンテンツ数（sitemap実測）: `total_urls: 17`（`portfolios: 0`, `profiles: 1`, `categories: 7`, `columns: 2`）
+  - GA4（28日）: Direct 9セッション / 9ユーザー / 9PV（自然検索 0 / サイト内検索 0 / 主要CVイベント 0）
+  - Search Console: 7クエリ（会社名・ログイン関連のみ・0クリック）、`sitemap.xml` エラー0・警告0
+- **実施内容**:
+  1. **P5（SNSバイラル導線）: 認証・公開完了時の動的OGP付きXシェア促進バナー**:
+     - `resources/views/layouts/app.blade.php` に `twitter:title`・`twitter:description`・`twitter:image` を明示追加し、ポートフォリオ詳細ページの動的OGPカード表示を補強。
+     - `resources/views/portfolio/edit.blade.php` および `public/css/editportfolio.css` にて、認証完了直後の祝福シェア促進バナー（`.verify-share-banner.is-celebration`）および公開中ポートフォリオ向けの動的OGPカードプレビュー（`.ogp-share-preview`）、職種名入りXワンクリックシェアボタン、公開URLコピーボタンを実装（PC・375px SP完全対応）。
+     - `public/js/common.js` に共通クリップボード補助関数 `copyTextToClipboard` を切り出し、公開URLコピー時に GA4 `social_share_click`（`share_platform: 'copy_url'`）を計測するように対応。
+  2. **SEOロングテール集客（コラム第2弾 ＆ コラム間回遊導線）**:
+     - `app/Libs/ColumnRepository.php` に第2弾記事「エンジニアのポートフォリオで技術力と設計意図が伝わる構成ポイントと公開・認証ガイド」（`/columns/engineer-portfolio-architecture-and-launch-guide`）を追加し、`engineer`・`web-designer`・`cg-creator` の各職種LPへ関連コラムとして自動連携。
+     - `resources/views/columns/show.blade.php` と `public/css/columns.css` に「あわせて読みたい他のコラム」セクションを追加し、`/sitemap.xml`・`/llms.txt` にも自動反映。
+  3. **ADR記録**: [docs/adr/0006-viral-x-share-banner-and-engineer-column.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0006-viral-x-share-banner-and-engineer-column.md) を作成。
+- **次回候補**:
+  - **P6（需要側マッチング強化）**: プロフィール・作品カードへの「案件相談可」ステータス表示やスキルキーワードタグ絞り込み導線の拡充
+  - **コラム第3弾追加**: イラストレーター・Webディレクター・コピーライター等、未網羅職種や案件獲得ノウハウ記事の拡充

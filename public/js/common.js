@@ -159,25 +159,9 @@
 			});
 		});
 
-		$(document).on('click', '.js-copy-code', function () {
-			var $btn = $(this);
-			var targetSelector = $btn.attr('data-copy-target');
-			var targetEl = targetSelector ? document.querySelector(targetSelector) : null;
-			if (!targetEl) return;
-
-			var text = targetEl.textContent || targetEl.innerText || '';
-			var originalLabel = $btn.data('original-label') || $.trim($btn.text());
-			$btn.data('original-label', originalLabel);
-
-			var markCopied = function () {
-				$btn.text('コピーしました');
-				setTimeout(function () {
-					$btn.text(originalLabel);
-				}, 2000);
-			};
-
+		var copyTextToClipboard = function (text, onSuccess) {
 			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+				navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
 					var ta = document.createElement('textarea');
 					ta.value = text;
 					ta.setAttribute('readonly', '');
@@ -187,7 +171,7 @@
 					ta.select();
 					try { document.execCommand('copy'); } catch (e) {}
 					document.body.removeChild(ta);
-					markCopied();
+					onSuccess();
 				});
 			} else {
 				var ta = document.createElement('textarea');
@@ -199,14 +183,52 @@
 				ta.select();
 				try { document.execCommand('copy'); } catch (e) {}
 				document.body.removeChild(ta);
-				markCopied();
+				onSuccess();
 			}
+		};
+
+		var flashCopiedLabel = function ($btn, labelText) {
+			var originalLabel = $btn.data('original-label') || $.trim($btn.text());
+			$btn.data('original-label', originalLabel);
+			$btn.text(labelText || 'コピーしました');
+			setTimeout(function () {
+				$btn.text(originalLabel);
+			}, 2000);
+		};
+
+		$(document).on('click', '.js-copy-code', function () {
+			var $btn = $(this);
+			var targetSelector = $btn.attr('data-copy-target');
+			var targetEl = targetSelector ? document.querySelector(targetSelector) : null;
+			if (!targetEl) return;
+
+			var text = targetEl.textContent || targetEl.innerText || '';
+			copyTextToClipboard(text, function () {
+				flashCopiedLabel($btn, 'コピーしました');
+			});
 
 			pushEvent({
 				event: 'portfolio_verify_attempt',
 				verify_step: $btn.attr('data-verify-step') || 'copy_snippet',
 				portfolio_id: String($btn.attr('data-portfolio-id') || ''),
 				verify_attempt_count: 1
+			});
+		});
+
+		$(document).on('click', '.js-copy-share-url', function () {
+			var $btn = $(this);
+			var text = $btn.attr('data-copy-text') || '';
+			if (!text) return;
+
+			copyTextToClipboard(text, function () {
+				flashCopiedLabel($btn, 'URLをコピーしました');
+			});
+
+			pushEvent({
+				event: 'social_share_click',
+				share_platform: 'copy_url',
+				portfolio_id: String($btn.attr('data-portfolio-id') || ''),
+				social_share_click_count: 1
 			});
 		});
 

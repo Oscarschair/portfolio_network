@@ -17,9 +17,36 @@
         @php
           $topNotice = session('portfolio_add_notice') ?? ($meta_refresh_notice ?? ($verify_success_notice ?? null));
           $isVerifySuccessNotice = !empty($verify_success_notice) && !session('portfolio_add_notice') && empty($meta_refresh_notice);
+          $shareUrl = route('viewPortfolio', ['id' => $portfolio->id]);
+          $shareTitle = $portfolio->title ?: ($user->name . 'のポートフォリオ');
+          $shareTypeName = \App\Libs\CommonLib::getTypeName($portfolio->type, 'クリエイター');
+          $shareDesc = $portfolio->description
+            ? \Illuminate\Support\Str::limit(preg_replace('/\s+/u', ' ', trim($portfolio->description)), 85)
+            : "{$user->name}（{$shareTypeName}）の登録ポートフォリオ「{$shareTitle}」の詳細ページです。";
+          $shareThumbUrl = $portfolio->icon_path
+            ? asset('portfolioimages/' . $portfolio->icon_path)
+            : asset('img/hero-visual.png');
+          $shareHost = parse_url($shareUrl, PHP_URL_HOST) ?: 'portfolio-network.oscarchair.jp';
+          $xShareText = "Portfolio Networkに「{$shareTitle}」（{$shareTypeName}）を公開しました！制作実績やプロフィールを掲載しています。";
+          $xIntentUrl = 'https://twitter.com/intent/tweet?text=' . rawurlencode($xShareText) . '&url=' . rawurlencode($shareUrl) . '&hashtags=PortfolioNetwork,ポートフォリオ';
         @endphp
-        @if($topNotice)
-          <div style="background: {{ $isVerifySuccessNotice ? '#ECFDF5' : '#EEF2FF' }}; border: 1px solid {{ $isVerifySuccessNotice ? '#A7F3D0' : '#C7D2FE' }}; color: {{ $isVerifySuccessNotice ? '#065F46' : '#1E1B4B' }}; padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; font-weight: 500;">
+        @if($isVerifySuccessNotice)
+          @include('portfolio.partials.share_banner', [
+            'isCelebration' => true,
+            'pillText' => '所有者認証・公開完了',
+            'leadText' => $verify_success_notice . ' X（旧Twitter）で公開をシェアして、発注者や採用担当者に作品を届けましょう。',
+            'xButtonLabel' => 'Xで公開をワンクリックシェア',
+            'shareThumbUrl' => $shareThumbUrl,
+            'shareTitle' => $shareTitle,
+            'shareHost' => $shareHost,
+            'creatorName' => $user->name,
+            'shareDesc' => $shareDesc,
+            'xIntentUrl' => $xIntentUrl,
+            'shareUrl' => $shareUrl,
+            'portfolioId' => $portfolio->id,
+          ])
+        @elseif($topNotice)
+          <div style="background: #EEF2FF; border: 1px solid #C7D2FE; color: #1E1B4B; padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; font-weight: 500;">
             {{ $topNotice }}
           </div>
         @endif
@@ -195,15 +222,31 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                     認証完了 ({{$portfolio->verified_at}})
                   </span>
-                  <div class="verified-actions-row">
-                    <a href="{{ route('viewPortfolio', ['id' => $portfolio->id]) }}" class="btn btn-secondary btn-sm">公開ページを見る</a>
-                    @php
-                      $shareUrl = route('viewPortfolio', ['id' => $portfolio->id]);
-                      $shareTitle = $portfolio->title ?: 'ポートフォリオ';
-                      $xIntentUrl = 'https://twitter.com/intent/tweet?text=' . rawurlencode('Portfolio Networkに「' . $shareTitle . '」を公開しました！') . '&url=' . rawurlencode($shareUrl) . '&hashtags=PortfolioNetwork,ポートフォリオ';
-                    @endphp
-                    <a href="{{ $xIntentUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-social-share" data-share-platform="x_twitter" data-portfolio-id="{{ $portfolio->id }}">Xで公開をシェアする</a>
-                  </div>
+                  @if(!$isVerifySuccessNotice && $portfolio->display_flag)
+                    @include('portfolio.partials.share_banner', [
+                      'isCelebration' => false,
+                      'pillText' => 'SNS拡散・OGPカードプレビュー',
+                      'leadText' => '以下のOGPカード付きで公開ページをX（旧Twitter）に投稿できます。',
+                      'xButtonLabel' => 'Xで公開をシェアする',
+                      'shareThumbUrl' => $shareThumbUrl,
+                      'shareTitle' => $shareTitle,
+                      'shareHost' => $shareHost,
+                      'creatorName' => $user->name,
+                      'shareDesc' => $shareDesc,
+                      'xIntentUrl' => $xIntentUrl,
+                      'shareUrl' => $shareUrl,
+                      'portfolioId' => $portfolio->id,
+                    ])
+                  @else
+                    <div class="verified-actions-row">
+                      <a href="{{ $shareUrl }}" class="btn btn-secondary btn-sm">公開ページを見る</a>
+                      <button type="button" class="btn btn-secondary btn-sm js-copy-share-url" data-copy-text="{{ $shareUrl }}" data-portfolio-id="{{ $portfolio->id }}">公開URLをコピー</button>
+                      <a href="{{ $xIntentUrl }}" target="_blank" rel="noopener noreferrer" class="btn-x-share js-social-share" data-share-platform="x_twitter" data-portfolio-id="{{ $portfolio->id }}">
+                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                        <span>Xで公開をシェアする</span>
+                      </a>
+                    </div>
+                  @endif
                 </div>
               @endif
             </div>
