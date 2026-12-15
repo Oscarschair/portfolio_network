@@ -29,3 +29,5 @@
 | **ADR-0003** | GA4・GTM全イベント計測基盤・テクニカルSEO刷新および日次自動改善CRONの導入 | [adr/0003-ga4-gtm-seo-daily-pdca-foundation.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0003-ga4-gtm-seo-daily-pdca-foundation.md) |
 | **ADR-0004** | URL自動メタ情報取得による30秒登録導線とポートフォリオ活用コラム（/columns）基盤の導入 | [adr/0004-url-meta-auto-fetch-and-columns-hub.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0004-url-meta-auto-fetch-and-columns-hub.md) |
 | **ADR-0005** | マルチ所有者認証（metaタグ・認定バッジ・HTMLファイル）と7職種LPのFAQPage構造化データ拡充 | [adr/0005-multi-verification-and-category-lp-faq.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0005-multi-verification-and-category-lp-faq.md) |
+| **ADR-0006** | 公開完了時のOGP付きXシェア促進バナーとエンジニア向け活用コラム第2弾の導入 | [adr/0006-viral-x-share-banner-and-engineer-column.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0006-viral-x-share-banner-and-engineer-column.md) |
+| **ADR-0008** | Laravel 12系へのフレームワーク更新およびComposer依存ライブラリの脆弱性一括解消 | [adr/0008-upgrade-laravel-12-and-security-dependencies.md](file:///c:/Users/user/git/portfolio_network/docs/adr/0008-upgrade-laravel-12-and-security-dependencies.md) |
