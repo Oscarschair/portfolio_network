@@ -9,7 +9,7 @@
 | 項目 | 設定値 / 仕様 | 備考 |
 | :--- | :--- | :--- |
 | **ホスト名 / ドメイン** | `portfolio-network.oscarchair.jp` | DNS解決先: `118.27.125.218` |
-| **レンタルサーバー** | ロリポップ！共有サーバー（LiteSpeed Web Server） | PHP 8.4 / Apache mod_rewrite互換 |
+| **レンタルサーバー** | ロリポップ！共有サーバー（LiteSpeed Web Server） | Web SAPI: PHP 8.3 / SSH CLI: PHP 8.3〜8.4 / Apache mod_rewrite互換 |
 | **SSH接続ホスト** | `ssh.lolipop.jp:2222` | ユーザー名: `lomo.jp-oscarchair` |
 | **サーバーホーム** | `/home/users/0/lomo.jp-oscarchair` | 略記: `~/` |
 | **Web公開領域ルート** | `/home/users/0/lomo.jp-oscarchair/web/` | 略記: `~/web/` |
